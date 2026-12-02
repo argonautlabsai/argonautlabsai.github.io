@@ -4,11 +4,11 @@
   "hardware": "two RTX PRO 6000 Blackwell (96 GB each), PCIe 5.0 x16 each, peer access, no NVLink; Linux VM with 32 vCPUs and 83 GiB of RAM; model file on a RAID0 of three NVMe drives",
   "engine": {
     "repository": "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1",
-    "commit": "116d2cd",
+    "commit": "fbc9fb3",
     "tool": "ds4 (command line)",
     "drafters": "MTP (the model's own predictor, --mtp); lookup (drafts copied from the context, DS4_QWEN4_COPY=1)"
   },
-  "method": "a fresh process per run, greedy decoding (--temp 0), --ctx 32768, default settings, one chat; three passes over all tests and card modes; tokens per second of generation only, and of the prompt pass",
+  "method": "a fresh process per run, greedy decoding (--temp 0), --ctx 32768, default settings, one chat; three passes over all tests and card modes (45 runs, 12:52 to 13:09 UTC); tokens per second of generation only, and of the prompt pass",
   "card_modes": {
     "one_card": "CUDA_VISIBLE_DEVICES=0, weights resident",
     "layer_split": "DS4_CUDA_STREAM_SPLIT=auto --gpu-devices 0,1 --gpu-vram auto: half the layers on each card",
@@ -29,6 +29,200 @@
     }
   },
   "results_tok_per_s": {
+    "one_card": {
+      "code_rewrite_mtp_lookup": [
+        317.4,
+        318.4,
+        318.3
+      ],
+      "code_rewrite_mtp": [
+        212.9,
+        212.4,
+        212.1
+      ],
+      "code_rewrite_plain": [
+        144.1,
+        143.6,
+        143.5
+      ],
+      "prose_summary_mtp": [
+        164.0,
+        163.9,
+        163.8
+      ],
+      "prose_summary_plain": [
+        142.7,
+        144.0,
+        143.8
+      ],
+      "prose_prompt_prefill_median_and_range": [
+        5136,
+        5117,
+        5193
+      ]
+    },
+    "layer_split": {
+      "code_rewrite_mtp_lookup": [
+        338.7,
+        337.8,
+        338.0
+      ],
+      "code_rewrite_mtp": [
+        229.8,
+        229.7,
+        229.7
+      ],
+      "code_rewrite_plain": [
+        154.5,
+        154.4,
+        154.5
+      ],
+      "prose_summary_mtp": [
+        177.8,
+        177.7,
+        177.7
+      ],
+      "prose_summary_plain": [
+        152.9,
+        153.2,
+        153.0
+      ],
+      "prose_prompt_prefill_median_and_range": [
+        7492,
+        7480,
+        7503
+      ]
+    },
+    "both_cards": {
+      "code_rewrite_mtp_lookup": [
+        474.9,
+        475.7,
+        476.3
+      ],
+      "code_rewrite_mtp": [
+        262.6,
+        262.9,
+        261.5
+      ],
+      "code_rewrite_plain": [
+        173.1,
+        173.0,
+        173.0
+      ],
+      "prose_summary_mtp": [
+        203.1,
+        202.8,
+        197.8
+      ],
+      "prose_summary_plain": [
+        170.2,
+        171.7,
+        171.8
+      ],
+      "prose_prompt_prefill_median_and_range": [
+        7460,
+        7434,
+        7468
+      ]
+    }
+  },
+  "notes": [
+    "the nine runs of a test (three card modes, three runs each) produced the same answer text, the text of the morning's runs",
+    "plain decoding: the logits of 256 and 400 decode steps are identical on one card and on both cards",
+    "MTP first drafts accepted: 97.8 % on the code rewrite, 61-67 % on the prose summary; lookup drafts kept: 96.9-97.7 % on the code rewrite",
+    "sampling at temperature 0.7 with the drafters on: the two-card text differs from the one-card text in 6 of 121 lines; without the drafters it is the same; cause not established",
+    "the prefill figures are the six prose runs of each card mode (with and without --mtp); they repeat one prompt, so its n-gram rows were in the machine's memory",
+    "results_tok_per_s_morning_build_116d2cd holds the runs of about 09:20 UTC on commit 116d2cd; the both-cards prefill of that build fell to 4,800-5,200 tok/s whenever the prompt's rows had left memory (see prompt_pass_both_cards)",
+    "one card and the layer split have not been measured with the prompt's rows read from the drive"
+  ],
+  "sources": [
+    "https://argonautlabs.ai/research/qwen38-two-gpus.html",
+    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md#results-2-december-2026",
+    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/fbc9fb3"
+  ],
+  "prompt_pass_both_cards": {
+    "prompt_tokens": 23936,
+    "rows_in_memory_s": {
+      "before": 3.55,
+      "now": 3.18
+    },
+    "rows_read_from_the_drive_s": {
+      "before": [
+        4.61,
+        4.97
+      ],
+      "now": [
+        3.93,
+        3.97
+      ]
+    },
+    "tok_per_s_rows_read_from_the_drive": {
+      "before": [
+        4800,
+        5200
+      ],
+      "now": [
+        6030,
+        6090
+      ]
+    },
+    "tokens_30000_tok_per_s": {
+      "one_card": 5089,
+      "both_cards": 8963
+    },
+    "causes": [
+      "the n-gram rows of a pair of 8,192-token chunks were read before either card started, and a last single chunk read its own with the card idle: 1.3 s of 4.7 s when the rows came from the drive (0.45 to 0.5 s a chunk; 0.04 s when the rows are in memory)",
+      "a layer's state went to the other card through the copy engine, which takes its place in both cards' queues: each card stopped at the other's copies, 0.2 to 0.5 s of a pair, different from run to run"
+    ],
+    "changes": [
+      "one worker reads the rows of the whole pass in order from the moment the pass begins; the first chunk waits for its own rows only and its card starts as soon as it is staged",
+      "the copies between the cards are made by a kernel of the sending card through the peer mapping"
+    ],
+    "checked": "the logits after prompts of 17,000, 24,000 and 30,000 tokens and of the 16 steps after them have the hashes of one card"
+  },
+  "exact_verify_block_ms": {
+    "what": "every block gets the model's own next tokens as its drafts (DS4_QWEN4_ORACLE_ROWS), so each draft is right and only the check is timed, with the snapshot it takes; no draft was turned down in more than 1,000 blocks",
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "both_cards_prose_24k_context": [
+      6.15,
+      7.9,
+      10.0,
+      10.7,
+      13.8,
+      null,
+      17.9
+    ],
+    "both_cards_essay_short_context": [
+      5.9,
+      7.4,
+      9.5,
+      [
+        10.1,
+        10.3
+      ],
+      null,
+      13.3,
+      16.4
+    ],
+    "one_card_prose_24k_context": [
+      6.96,
+      9.5,
+      null,
+      15.5,
+      null,
+      null,
+      26.1
+    ]
+  },
+  "results_tok_per_s_morning_build_116d2cd": {
     "one_card": {
       "code_rewrite_mtp_lookup": [
         322.7,
@@ -125,18 +319,5 @@
         6944
       ]
     }
-  },
-  "notes": [
-    "the nine runs of a test (three card modes, three runs each) produced the same answer text",
-    "plain decoding: the logits of 256 and 400 decode steps are identical on one card and on both cards",
-    "MTP first drafts accepted: 97.8 % on the code rewrite, 61-67 % on the prose summary; lookup drafts kept: 96.9-97.7 % on the code rewrite",
-    "sampling at temperature 0.7 with the drafters on: the two-card text differs from the one-card text in 6 of 121 lines; without the drafters it is the same; cause not established",
-    "the prefill figures are the six prose runs of each card mode (with and without --mtp)",
-    "the prefill figures were measured at about 09:20 UTC; at about 11:00 UTC, after DeepSeek and Kimi test runs on the same cards, the same binary and prompt gave 5,150-5,210 tok/s on one card (unchanged), 5,110-5,270 on both cards and 6,460 with the layer split in ten runs; decode on both cards was unchanged; cause not established"
-  ],
-  "sources": [
-    "https://argonautlabs.ai/research/qwen38-two-gpus.html",
-    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md#results-2-december-2026",
-    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/116d2cd"
-  ]
+  }
 }
