@@ -87,6 +87,8 @@ html { scroll-padding-top: 24px; }
 .al-home .research-card { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(140deg, #072a40, #041b2c); padding: 30px; }
 .al-home .research-card + .research-card { border: 1px solid var(--line); }
 .al-home .research-card.lead { background: linear-gradient(120deg, #11243a, #082c3e); }
+/* the card after a full-width card keeps the cards' own padding (the base sheet removes its left padding) */
+.al-home .research-card.lead + .research-card { padding-left: 30px; }
 .al-home .method-band { background: linear-gradient(110deg, #032137, #031a2b); }
 .al-home .product-band { background: linear-gradient(130deg, #031b2d, #052a3c); }
 .al-home .product-image { border-radius: 16px; overflow: hidden; }

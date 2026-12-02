@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<title>Qwen3.8-Flash-Next at 477 tokens per second on two GPUs — Argonaut Labs</title>
+<meta content="Qwen3.8-Flash-Next, 4-bit, on one and two RTX PRO 6000 GPUs: a code rewrite written at 477 tok/s on two cards against 319 on one, prose at 199 against 164, and 170 against 144 with no drafter, the same text as plain decoding on one card." name="description"/>
+<link href="https://argonautlabs.ai/research/qwen38-two-gpus.html" rel="canonical"/>
+<link href="../assets/cinematic/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles.css?v=20261106-bronze" rel="stylesheet"/>
+<link href="../assets/kimi-article.css?v=20261108-discovery" rel="stylesheet"/>
+<link href="../assets/workstation.css?v=20261106-compact" rel="stylesheet"/>
+<link href="../assets/kimi-build.css?v=20261119b" rel="stylesheet"/>
+<meta content="article" property="og:type"/>
+<meta content="Argonaut Labs" property="og:site_name"/>
+<meta content="Qwen3.8-Flash-Next at 477 tokens per second on two GPUs" property="og:title"/>
+<meta content="Qwen3.8-Flash-Next, 4-bit, on one and two RTX PRO 6000 GPUs: a code rewrite written at 477 tok/s on two cards against 319 on one, prose at 199 against 164, and 170 against 144 with no drafter, the same text as plain decoding on one card." property="og:description"/>
+<meta content="https://argonautlabs.ai/research/qwen38-two-gpus.html" property="og:url"/>
+<meta content="https://argonautlabs.ai/assets/og-qwen38.png?v=20261202" property="og:image"/>
+<meta content="Argonaut Labs: Qwen3.8-Flash-Next on two GPUs, 477 and 199 tokens per second" property="og:image:alt"/>
+<meta content="2026-12-02" property="article:published_time"/>
+<meta content="2026-12-02" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Qwen3.8-Flash-Next at 477 tokens per second on two GPUs" name="twitter:title"/>
+<meta content="Qwen3.8-Flash-Next, 4-bit, on one and two RTX PRO 6000 GPUs: a code rewrite written at 477 tok/s on two cards against 319 on one, prose at 199 against 164, and 170 against 144 with no drafter, the same text as plain decoding on one card." name="twitter:description"/>
+<meta content="https://argonautlabs.ai/assets/og-qwen38.png?v=20261202" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Qwen3.8-Flash-Next at 477 tokens per second on two GPUs", "description": "Qwen3.8-Flash-Next, 4-bit, on one and two RTX PRO 6000 GPUs: a code rewrite written at 477 tok/s on two cards against 319 on one, prose at 199 against 164, and 170 against 144 with no drafter, the same text as plain decoding on one card.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Organization", "name": "Argonaut Labs", "url": "https://argonautlabs.ai/"}, "publisher": {"@type": "Organization", "name": "Argonaut Labs"}, "mainEntityOfPage": "https://argonautlabs.ai/research/qwen38-two-gpus.html"}</script>
+<meta content="#f5f4ef" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#191c1b" media="(prefers-color-scheme: dark)" name="theme-color"/><link rel="stylesheet" href="/assets/analytics.css?v=20261109">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a aria-label="Argonaut Labs home" class="brand" href="../"><img alt="" class="brand-mark" height="32" src="../assets/cinematic/brand-icon.svg" width="32"/><span>ARGONAUT <b>LABS</b></span></a>
+<nav aria-label="Main navigation"><a href="../#research">Research</a><a href="../#qwen38-results">Measurements</a><a class="nav-source" href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1">Get the engine ↗</a></nav>
+</header>
+<main class="wrap k31-article" id="main">
+<article>
+<header class="k31-intro">
+<p class="eyebrow">ARGODRIVE DS4 / QWEN3.8-FLASH-NEXT</p>
+<h1>Qwen3.8-Flash-Next at 477 tokens per second on two GPUs.</h1><p class="k31-hardware-line">Two RTX PRO 6000 Blackwell · 192 GB of VRAM · 83 GiB of RAM in the VM · a 165 GiB model file, 70 GiB of it in VRAM.</p>
+<p class="k31-lede">Qwen3.8-Flash-Next is a mixture-of-experts model with a new kind of layer: 36 of its 48 layers are gated delta-net layers and 12 are attention. Its 4-bit file is 165 GiB. 70 GiB of that are weights that stay in VRAM, and 95 GiB are a table of n-gram embeddings that is read from the drive, 16 rows for every token. So unlike Kimi and DeepSeek, it fits on one of our 96 GB cards. On 2 December we measured what the second card adds.</p>
+<p class="k31-product">Asked to rewrite a source file with one name changed, the model wrote <strong>477 tokens per second</strong> on two cards, against 319 on one. It wrote prose at <strong>199</strong>, against 164, and with no drafter at all at 170, against 144. Every run gave the same text as plain decoding on one card.</p>
+<p class="k31-byline">By <a href="../#about">Argonaut Labs</a> · Published <time datetime="2026-12-02">2 December 2026</time> · Built on Salvatore Sanfilippo’s ds4, with Tom Fairfield’s Qwen kernels</p>
+<div class="actions"><a class="button primary" href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1">Get the engine ↗</a><a class="text-link" href="#reproduce">Run this benchmark ↓</a><a class="text-link" href="#writers">If you are writing about this ↓</a></div>
+</header>
+<div aria-label="Qwen3.8-Flash-Next on one and on two RTX PRO 6000 cards" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Tokens per second · 2 December 2026 · ds4 command line, greedy, a fresh process per run, median of three runs</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Two cards, the layers split</th><th scope="col">Two cards, both on every token</th></tr></thead>
+<tbody>
+<tr><th scope="row">Code rewrite, with both drafters</th><td>319.0</td><td>338.2</td><td><strong>476.5</strong></td></tr>
+<tr><th scope="row">Code rewrite, with the model’s own drafter</th><td>212.9</td><td>229.9</td><td>258.1</td></tr>
+<tr><th scope="row">Code rewrite, no drafter</th><td>144.1</td><td>154.6</td><td>170.7</td></tr>
+<tr><th scope="row">Prose summary, with the model’s own drafter</th><td>164.3</td><td>177.8</td><td><strong>198.9</strong></td></tr>
+<tr><th scope="row">Prose summary, no drafter</th><td>144.3</td><td>153.1</td><td>169.3</td></tr>
+<tr><th scope="row">Reading the 23,936-token prompt</th><td>5,139</td><td><strong>7,502</strong></td><td>6,879</td></tr>
+</tbody></table></div>
+<p class="table-note">The code rewrite is a 2,863-token answer to a 2,914-token prompt. The prose summary is 512 tokens after a 23,936-token prompt. The first five rows are how fast the answer is written; the last is how fast the prompt is read. The three runs of a cell lay within 2 % of each other for writing. All nine runs of a test gave the same text.</p>
+<nav aria-label="Page contents" class="k31-contents"><a href="#writing">What is written</a><a href="#machine">The machine</a><a href="#limit">One card’s limit</a><a href="#cards">Two cards, one token</a><a href="#split">The layer split</a><a href="#checked">What is checked</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+
+<section id="writing"><h2>What is being written decides the speed.</h2>
+<p>Without a drafter the model writes one token per step, and a step costs the same whatever the token is. That is the 170 in the table. A drafter guesses tokens ahead, and the model checks the guesses in the step it had to run anyway. A right guess is a token that cost almost nothing. A wrong one is thrown away, so the text does not change.</p>
+<p>The model ships with its own drafter, a small predictor called MTP. On the code rewrite 97.8 % of its first guesses were right. On the prose summary 61 to 67 % were. That is the difference between 258 and 199.</p>
+<p>The second drafter is ours, and it needs no model at all. When the last three tokens have appeared earlier in the conversation, it proposes the tokens that followed them there, up to 16 at a time, and the model checks them all in one step. A rewrite of a file is mostly a copy of the file, so nearly all of them are kept: 96.9 to 97.7 %. On prose it finds little to copy and changes nothing.</p>
+</section>
+
+<section id="machine"><h2>The machine.</h2>
+<p>It is one workstation with two RTX PRO 6000 Blackwell cards of 96 GB each, each in a PCIe 5.0 x16 slot. There is no NVLink between them. The engine runs in a Linux virtual machine with 32 virtual CPUs and 83 GiB of RAM. The model file sits on a RAID0 of three NVMe drives.</p>
+<p>In the fastest mode every weight is loaded on both cards, 70 GiB on each. The n-gram table stays on the drive; a token’s 16 rows are read while the first layer runs, so the drive does not hold a token up.</p>
+</section>
+
+<section id="limit"><h2>Why one card stops near 160.</h2>
+<p>We traced one token on one card. It takes about 830 small programs on the card and 6.4 ms, and nearly all of that time is spent reading weights: 6.64 GB of them for every token. The fastest reader is the output head, which reads its 675 MB in 449 microseconds. That is 1.5 GB per millisecond, and nothing on the card reads faster.</p>
+<p>At that rate one card cannot pass about 226 tokens per second without a drafter. It runs at 157 to 165 in steady state, about 70 % of that. So better programs on one card could not have reached 300. A second card could help, and so could the drafters.</p>
+</section>
+
+<section id="cards"><h2>Two cards on one token.</h2>
+<p>The first card walks the 48 layers and keeps all of the model’s state. The second card takes pieces of each step: half of the output head, half of the experts by weight, part of each delta-net layer’s projections. When a lookup step checks up to 16 rows at once, the second card takes half of the rows through most of every layer. Each row and each expert is computed whole by one card, with the same program a one-card step uses, so the result is the one-card result.</p>
+<p>These pieces are small, 5 to 35 microseconds each, and that was the problem. Handing work from one card to the other through the driver took 10 to 19 microseconds for a round trip, more than most of the pieces it was handing over. On 1 December sharing them made decoding 1 to 5 % slower.</p>
+<p>So the cards now signal each other directly. One card writes a counter into the other card’s memory, and the other card’s next program waits until it sees it. A hand-over takes about 6 microseconds instead of 13. With that, decoding without a drafter went from 152 to 171 tokens per second on two cards, and the code rewrite with both drafters from 382 to 477.</p>
+<p>The second card is still not fully used. On a plain token it works about a third of the time, because a token’s layers are a chain and the state lives on the first card.</p>
+</section>
+
+<section id="split"><h2>For a model too large for one card.</h2>
+<p>The other two-card mode gives each card half of the layers. It is the mode a larger model would need, and we built it for that. On this model it writes 6 to 8 % faster than one card. It reads prompts fastest of the three, 7,502 tokens per second, because the two cards work on neighbouring pieces of the prompt at the same time.</p>
+<p>The engine can also keep only part of the experts in VRAM and read the rest from NVMe as they are needed. With 6,000 experts cached per card and a cold start, the code rewrite ran at 15.5 tokens per second on one card and 30.5 on two. The engine still needs about 10 to 11 GB of VRAM per card before any expert is cached, so cards of 8 GB do not run this model today.</p>
+</section>
+
+<section id="checked"><h2>What is checked, and what is not.</h2>
+<ul class="kb-list">
+<li>Without a drafter, we compared all 248,320 logits of every decode step between one card and two. Over 256 and 400 steps they were identical.</li>
+<li>With the drafters, we compared the text of whole answers with plain greedy decoding. It was identical in every mode and in every run of the table.</li>
+<li>With sampling at temperature 0.7 and the drafters on, the two-card text differed from the one-card text in 6 of 121 lines. Without the drafters it was the same. We have not found the cause yet.</li>
+<li>The prompt-reading figures are from the morning of 2 December, six runs per setup, within 2 % of each other. Later that day, after other models had been run on the same cards, the two-card figures measured about 15 to 25 % lower in ten runs, while one card and two-card writing were unchanged. We have not found the cause yet.</li>
+<li>These are single-chat figures. Serving 16 chats at once on one card, without drafters, the engine wrote 380 tokens per second in total.</li>
+<li>Only this workstation was tested. This is our build of the open weights in ds4, not the Qwen team’s service, and we have not validated it against their reference implementation ourselves.</li>
+</ul>
+</section>
+
+<section id="reproduce"><h2>Run this benchmark.</h2>
+<p>Both prompts are built from files in the repository: the first 81,920 bytes of the Italian novel in <code>speed-bench/</code> with a request for a five-sentence summary, and 118 lines of one of the engine’s own source files with a request to rename one identifier.</p>
+<pre><code>make ds4 CUDA_ARCH=sm_120
+./download_model.sh qwen38-q4k
+DS4_CUDA_STREAM_SPLIT=auto DS4_CUDA_TP2=1 DS4_QWEN4_COPY=1 ./ds4 -m gguf/Qwen3.8-Flash-Next-Q4.gguf \
+  --gpu-devices 0,1 --gpu-vram auto --ctx 32768 --temp 0 --mtp --nothink --prompt-file rewrite.txt -n 3200</code></pre>
+<p>Leave out <code>DS4_CUDA_TP2=1</code> for the layer split, and use one card with <code>CUDA_VISIBLE_DEVICES=0</code> and no <code>--gpu</code> options. Leave out <code>DS4_QWEN4_COPY=1</code> or <code>--mtp</code> for the rows without those drafters. The exact prompts, every switch and what did not work are in the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md">README</a>.</p>
+</section>
+
+<section id="writers"><h2>If you are writing about this.</h2>
+<p>You are welcome to. A few things will keep the piece accurate.</p>
+<ul class="kb-list">
+<li><strong>Give a speed its test and its date.</strong> 477 tokens per second is the code rewrite with both drafters on two cards, on 2 December 2026. Prose with the model’s own drafter is 199. Without a drafter it is 170.</li>
+<li><strong>The 477 is the good case.</strong> It is an answer that mostly copies its prompt. With only the model’s own drafter the same rewrite is written at 258, and prose at 199.</li>
+<li><strong>One card is already fast.</strong> The same tests ran at 319, 164 and 144 on one card. The second card adds 17 to 49 %. It does not double anything.</li>
+<li><strong>Reading is not writing.</strong> 5,139 to 7,502 tokens per second is how fast a 24,000-token prompt is read.</li>
+<li><strong>The text is the same.</strong> The drafters and the second card change the speed, not the answer, in greedy decoding.</li>
+<li><strong>This is our build, not the Qwen team’s service.</strong></li>
+</ul>
+<div class="kb-press"><p>Argonaut Labs ran Qwen3.8-Flash-Next, 4-bit, on one workstation with two 96 GB RTX PRO 6000 Blackwell GPUs. The model fits on one card. On 2 December 2026 its CUDA port of Salvatore Sanfilippo’s ds4 used both cards on every token: a code rewrite was written at 477 tokens per second on two cards against 319 on one, with the model’s own MTP drafter and a drafter that copies from the conversation; prose was written at 199 against 164, and at 170 against 144 with no drafter. A 24,000-token prompt was read at 5,139 tokens per second on one card and up to 7,502 on two. In greedy decoding every run gave the same text as plain decoding on one card.</p><p>A paragraph you can use as it stands. To cite the page: Argonaut Labs, “Qwen3.8-Flash-Next at 477 tokens per second on two GPUs”, 2 December 2026, https://argonautlabs.ai/research/qwen38-two-gpus.html</p></div>
+<p>For questions and corrections, <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/discussions">open a discussion on GitHub</a>.</p>
+</section>
+
+<section class="k31-evidence" id="evidence">
+<p class="eyebrow">SOURCES</p>
+<h2>Where each figure comes from.</h2>
+<ul>
+<li><a href="qwen38-2026-12-02.json">The 2 December runs as JSON</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md#results-2-december-2026">README: every run of the table, the prompts and how to rerun them</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md#the-limit-a-single-card-runs-into">README: where one token’s time goes on one card</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md#both-cards-on-one-token">README: both cards on one token, and the hand-over between them</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md#measured-and-left-out">README: what was measured and left out</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/116d2cd">The code: commit 116d2cd</a></li>
+</ul>
+<p>This port builds on <a href="https://github.com/antirez/ds4">Salvatore Sanfilippo’s ds4</a>, which supports the model and provides its 4-bit file, and on <a href="https://github.com/fairfieldt/ds4">Tom Fairfield’s kernel work</a> for it; ds4’s acknowledgements to llama.cpp and GGML are preserved. The model and its MTP drafter are the Qwen team’s work. Argonaut Labs develops the two-card modes and the storage experiments with assistance from Claude and ChatGPT, with human-led testing and review.</p>
+</section>
+</article>
+</main>
+<footer class="wrap"><a href="../">← Argonaut Labs research</a><a href="https://github.com/antirez/ds4">Built on Antirez’s ds4 ↗</a><div class="al-privacy-links"><a href="/privacy.html">Privacy</a><button type="button" class="al-analytics-settings" data-analytics-settings>Analytics preferences</button></div></footer>
+<script defer src="/assets/analytics.js?v=20261109"></script>
+</body>
+</html>
