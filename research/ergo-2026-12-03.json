@@ -33,13 +33,13 @@
     "internal_ssd": {
       "experts_in_memory_gib": 56,
       "prompt": 2.5,
-      "generation": 1.40
+      "generation": 1.4
     },
     "internal_ssd_and_one_thunderbolt_nvme_drive": {
       "experts_in_memory_gib": 56,
       "prompt": 3.3,
       "generation": [
-        1.90,
+        1.9,
         1.91
       ]
     },
@@ -55,13 +55,13 @@
       "experts_in_memory_gib": 60,
       "prompt": 4.1,
       "generation": [
-        2.40,
+        2.4,
         2.41
       ]
     },
     "three_drives_48_gib_of_experts_in_memory": {
       "experts_in_memory_gib": 48,
-      "generation": 2.20
+      "generation": 2.2
     }
   },
   "token_with_its_experts_in_memory": {
@@ -136,7 +136,7 @@
     {
       "step": "60 GiB of experts in memory",
       "generation": [
-        2.40,
+        2.4,
         2.41
       ]
     }
@@ -166,5 +166,121 @@
     "https://argonautlabs.ai/research/ergo-m5-max.html",
     "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#measured-macbook-pro-m5-max-128-gb",
     "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/d5c3ab7"
-  ]
+  ],
+  "cuda_two_gpus": {
+    "date": "2026-12-03 (evening)",
+    "hardware": "2x NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB each); the model on a RAID 0 of three PCIe 5 NVMe drives; a second copy on a fourth NVMe drive",
+    "engine": "ds4-ergo-cuda, commit 514a83d (sources of 3869108)",
+    "test": "65-token chat prompt, 47 tokens generated, greedy; cold = first request of a new process; repeat = the same request again in the same process",
+    "results_tok_per_s": [
+      {
+        "setup": "one card",
+        "prompt": [
+          6.7,
+          7.0
+        ],
+        "generation": [
+          2.9,
+          3.1
+        ]
+      },
+      {
+        "setup": "two cards, layers split (--gpu 0,1)",
+        "prompt": [
+          6.7,
+          8.5
+        ],
+        "generation": [
+          5.1,
+          5.7
+        ]
+      },
+      {
+        "setup": "two cards, rows split, dense weights on both (--tp)",
+        "prompt": [
+          6.7,
+          7.7
+        ],
+        "generation": [
+          4.3,
+          4.7
+        ]
+      },
+      {
+        "setup": "two cards, rows split, each card its rows only (--tp --tp-dense own)",
+        "prompt": [
+          6.7,
+          8.5
+        ],
+        "generation": [
+          5.3,
+          6.0
+        ]
+      },
+      {
+        "setup": "--tp --tp-dense own --host-gib 24",
+        "prompt": [
+          6.2,
+          9.0
+        ],
+        "generation": [
+          5.6,
+          6.3
+        ]
+      },
+      {
+        "setup": "--tp --tp-dense own --mirror (a second copy on a fourth drive)",
+        "prompt": [
+          8.3,
+          10.5
+        ],
+        "generation": [
+          5.5,
+          6.2
+        ]
+      },
+      {
+        "setup": "--tp --tp-dense own --draft --draft-n conf",
+        "prompt": [
+          6.7,
+          8.5
+        ],
+        "generation": [
+          5.3,
+          6.3
+        ]
+      },
+      {
+        "setup": "--tp --tp-dense own --mirror --draft --draft-n conf",
+        "prompt": [
+          8.3,
+          10.7
+        ],
+        "generation": [
+          6.1,
+          7.0
+        ]
+      },
+      {
+        "setup": "--tp --tp-dense own --draft (all 8 drafts)",
+        "prompt": [
+          6.7,
+          9.3
+        ],
+        "generation": [
+          3.9,
+          4.5
+        ]
+      }
+    ],
+    "long_prompt_2947_tokens_tok_per_s": {
+      "--tp --tp-dense own": 76.0,
+      "one card": 51.5
+    },
+    "stream_hashes": {
+      "chat": "aa4ccb7e8cd11c70",
+      "long prompt": "95fef28af4f5d39f"
+    },
+    "notes": "Every mode prints the same tokens and the same hash as one card. Reading is 75-88 % of a generated token; the best setup reads 3.8 GiB from the drives for each emitted token, at about 31 GiB/s from the two sources."
+  }
 }

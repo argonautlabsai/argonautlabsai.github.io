@@ -63,7 +63,22 @@
 <tr><th scope="row">One token whose experts are already in memory</th><td>—</td><td>5.4</td></tr>
 </tbody></table></div>
 <p class="table-note">The prompt is 65 tokens and the reply 47, the same chat in every run. The first three rows keep 56 GiB of experts in memory, which is the default on this machine. 60 GiB was the most the machine could lock; with 48 GiB the same three drives gave 2.20. The last row is not a run of the chat: it is a single token, 0.19 seconds, <a href="#time">once nothing has to be read</a>. Every run gave the same output and the same hash of the computed streams.</p>
-<nav aria-label="Page contents" class="k31-contents"><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+<nav aria-label="Page contents" class="k31-contents"><a href="#cuda">Two GPUs</a><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+
+<section id="cuda"><h2>On two RTX PRO 6000: 7.0 tok/s (evening update).</h2>
+<p>The same engine, ported to CUDA, runs Ergo on a workstation with two RTX PRO 6000 Blackwell Max-Q cards (96 GB each), with the model on a RAID 0 of three PCIe 5 NVMe drives. The cards hold the 39 GiB every token needs and about 147 GiB of experts between them; the rest are read from the drives as the router picks them, as on the Mac. In the fastest mode both cards work on every token: each computes its half of the rows of every dense product and holds only those rows, and each expert lives on one of the two cards.</p>
+<div aria-label="Amazon Ergo on two RTX PRO 6000" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Tokens per second · 3 December 2026 · two RTX PRO 6000 Blackwell Max-Q · the same chat as on the Mac · cold start / the same request repeated in the same process</caption>
+<thead><tr><th scope="col">Setup</th><th scope="col">Prompt tok/s</th><th scope="col">Decode tok/s</th></tr></thead>
+<tbody>
+<tr><th scope="row">One card</th><td>6.7 / 7.0</td><td>2.9 / 3.1</td></tr>
+<tr><th scope="row">Two cards, the layers split between them</th><td>6.7 / 8.5</td><td>5.1 / 5.7</td></tr>
+<tr><th scope="row">Two cards, both on every token</th><td>6.7 / 8.5</td><td>5.3 / 6.0</td></tr>
+<tr><th scope="row">The same, a second copy of the model on a fourth NVMe drive, and the model’s drafter</th><td>8.3 / 10.7</td><td><strong>6.1 / 7.0</strong></td></tr>
+<tr><th scope="row">A 2,947-token prompt, two cards / one card</th><td>76.0 / 51.5</td><td>—</td></tr>
+</tbody></table></div>
+<p class="table-note">The prompt is 65 tokens and the reply 47. A repeated request still reads from the drives: it passes more experts through the cards than they can hold. Every mode prints the same tokens and the same hash of the computed streams as one card does. The drafter is Amazon’s <code>Ergo-dspark</code>; the model checks its proposals in one pass and keeps only what plain decoding would have produced, and it submits only as many drafts as their expected value justifies. Reading is still 75–88 % of a generated token; the cards need 7–30 ms of it. The best setup reads 3.8 GiB from the drives for each token it writes.</p>
+</section>
 
 <section id="memory"><h2>A 583 GiB model on a 128 GB laptop.</h2>
 <p>Amazon released <a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo</a> on 1 December 2026. The engine reads the 65 safetensors shards as published. Each token uses 55 billion of the model’s 1.1 trillion parameters.</p>
@@ -114,10 +129,9 @@
 
 <section id="limits"><h2>What is not built yet, and what is not checked.</h2>
 <ul class="kb-list">
-<li>The engine is a separate program so far, <code>ds4-ergo</code>, and it runs on Apple Metal only. It is not yet a model family of the main <code>ds4</code> program.</li>
-<li>There is no CUDA port.</li>
-<li>The drafter is not in the engine.</li>
-<li>The tokens agree with our own CPU reference, which follows the published <code>transformers</code> implementation. We have not compared them with a run of Amazon’s own implementation.</li>
+<li>The engines are separate programs so far, <code>ds4-ergo</code> on Apple Metal and <code>ds4-ergo-cuda</code> on NVIDIA cards. They are not yet a model family of the main <code>ds4</code> program.</li>
+<li>The drafter is in the CUDA engine only.</li>
+<li>Both engines are checked against our own CPU reference, which follows the published <code>transformers</code> implementation; we have not compared them with a run of Amazon’s own implementation. On one test reply the Metal engine parts from the reference at a word where the reference’s choice is clear (it ranks the Metal engine’s word fourth); the CUDA engine agrees with the reference there. We are looking into it.</li>
 <li>These figures are one short chat on one machine. The speed of a long prompt is not measured.</li>
 </ul>
 </section>
@@ -126,6 +140,7 @@
 <p>You need a Mac with Apple silicon and 128 GB of memory, the Xcode command line tools, Python 3, and the 4-bit build of the model from Hugging Face (<code>Amazon-FMR/Ergo</code>, 583 GiB) on a fast drive.</p>
 <pre><code>make ergo-ref ds4-ergo
 python3 tools/ergo/ergo_chat.py MODEL_DIR "What is the capital of France?"</code></pre>
+<p>On Linux with NVIDIA cards, <code>make ds4-ergo-cuda</code> builds the CUDA engine, and <code>--engine ./ds4-ergo-cuda</code> points the chat command at it; the two-card modes and the drafter are in the <a href="{README}#on-nvidia-cards-cuda">README’s CUDA section</a>.</p>
 <p><code>MODEL_DIR</code> is the directory with the 65 shards and the tokenizer. Add <code>--mirror DIR</code> for a second copy of the shards on another drive. The reply is printed as it is generated. The commands that work with token ids, every switch and all the measurements are in the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md">README</a>.</p>
 </section>
 
