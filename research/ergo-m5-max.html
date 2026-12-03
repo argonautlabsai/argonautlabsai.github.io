@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<title>Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second — Argonaut Labs</title>
+<meta content="Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run." name="description"/>
+<link href="https://argonautlabs.ai/research/ergo-m5-max.html" rel="canonical"/>
+<link href="../assets/cinematic/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../styles.css?v=20261106-bronze" rel="stylesheet"/>
+<link href="../assets/kimi-article.css?v=20261108-discovery" rel="stylesheet"/>
+<link href="../assets/workstation.css?v=20261106-compact" rel="stylesheet"/>
+<link href="../assets/kimi-build.css?v=20261119b" rel="stylesheet"/>
+<meta content="article" property="og:type"/>
+<meta content="Argonaut Labs" property="og:site_name"/>
+<meta content="Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second" property="og:title"/>
+<meta content="Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run." property="og:description"/>
+<meta content="https://argonautlabs.ai/research/ergo-m5-max.html" property="og:url"/>
+<meta content="https://argonautlabs.ai/assets/og-ergo.png?v=20261203" property="og:image"/>
+<meta content="Argonaut Labs: Amazon Ergo on a MacBook Pro M5 Max with 128 GB, 2.4 tokens per second with three NVMe drives" property="og:image:alt"/>
+<meta content="2026-12-03" property="article:published_time"/>
+<meta content="2026-12-03" property="article:modified_time"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second" name="twitter:title"/>
+<meta content="Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run." name="twitter:description"/>
+<meta content="https://argonautlabs.ai/assets/og-ergo.png?v=20261203" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second", "description": "Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Argonaut Labs", "url": "https://argonautlabs.ai/"}, "publisher": {"@type": "Organization", "name": "Argonaut Labs"}, "mainEntityOfPage": "https://argonautlabs.ai/research/ergo-m5-max.html"}</script>
+<meta content="#f5f4ef" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#191c1b" media="(prefers-color-scheme: dark)" name="theme-color"/><link rel="stylesheet" href="/assets/analytics.css?v=20261109">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header wrap">
+<a aria-label="Argonaut Labs home" class="brand" href="../"><img alt="" class="brand-mark" height="32" src="../assets/cinematic/brand-icon.svg" width="32"/><span>ARGONAUT <b>LABS</b></span></a>
+<nav aria-label="Main navigation"><a href="../#research">Research</a><a href="../#ergo-results">Measurements</a><a class="nav-source" href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1">Get the engine ↗</a></nav>
+</header>
+<main class="wrap k31-article" id="main">
+<article>
+<header class="k31-intro">
+<p class="eyebrow">ARGODRIVE DS4 / AMAZON ERGO</p>
+<h1>Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second.</h1><p class="k31-hardware-line">MacBook Pro M5 Max · 128 GB of memory · Apple Metal · the internal SSD and two NVMe drives in Thunderbolt 5 enclosures · a 583 GiB model, read as released.</p>
+<p class="k31-lede">Amazon Ergo is a mixture-of-experts model of 1.1 trillion parameters, released on 1 December 2026 as <code>Amazon-FMR/Ergo</code> on Hugging Face. A token uses 55 billion of them. Its 4-bit build is 65 safetensors shards, 583 GiB in all. Our laptop has 128 GB of memory. On 3 December we ran the model there with a first engine on Apple Metal, which reads the released files as they are. Nothing is converted.</p>
+<p class="k31-product">With the shards on the internal SSD and on two NVMe drives in Thunderbolt 5 enclosures, the model writes a chat reply at <strong>2.4 tokens per second</strong> from a cold start: 2.40 to 2.41 with 60 GiB of experts in memory, and 2.32 to 2.33 with the default 56 GiB. From the internal drive alone it writes at <strong>1.40</strong>. Every run gave the same output and the same hash of the computed streams.</p>
+<p class="k31-byline">By <a href="../#about">Argonaut Labs</a> · Published <time datetime="2026-12-03">3 December 2026</time> · Built on Salvatore Sanfilippo’s ds4</p>
+<div class="actions"><a class="button primary" href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1">Get the engine ↗</a><a class="text-link" href="#reproduce">Run it ↓</a><a class="text-link" href="#limits">What is not built yet ↓</a></div>
+</header>
+<div aria-label="Amazon Ergo on a MacBook Pro M5 Max, by the drives that hold the shards" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Tokens per second · 3 December 2026 · MacBook Pro M5 Max, 128 GB, Apple Metal · one chat from a cold start, greedy · each figure measured twice</caption>
+<thead><tr><th scope="col">The shards on</th><th scope="col">Reading the prompt</th><th scope="col">Writing the reply</th></tr></thead>
+<tbody>
+<tr><th scope="row">The internal SSD</th><td>2.5</td><td>1.40</td></tr>
+<tr><th scope="row">The internal SSD and one Thunderbolt NVMe drive</th><td>3.3</td><td>1.90–1.91</td></tr>
+<tr><th scope="row">The internal SSD and two Thunderbolt NVMe drives</th><td>4.1</td><td>2.32–2.33</td></tr>
+<tr><th scope="row">The same three drives, 60 GiB of experts in memory</th><td>4.1</td><td><strong>2.40–2.41</strong></td></tr>
+<tr><th scope="row">One token whose experts are already in memory</th><td>—</td><td>5.4</td></tr>
+</tbody></table></div>
+<p class="table-note">The prompt is 65 tokens and the reply 47, the same chat in every run. The first three rows keep 56 GiB of experts in memory, which is the default on this machine. 60 GiB was the most the machine could lock; with 48 GiB the same three drives gave 2.20. The last row is not a run of the chat: it is a single token, 0.19 seconds, <a href="#time">once nothing has to be read</a>. Every run gave the same output and the same hash of the computed streams.</p>
+<nav aria-label="Page contents" class="k31-contents"><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+
+<section id="memory"><h2>A 583 GiB model on a 128 GB laptop.</h2>
+<p>Ergo has 64 layers. 63 of them have 256 routed experts and one shared expert, and a token uses 8 of the 256. The routed experts are 535 GiB of the 583, 34 MiB each. So a token touches a small part of the file, and which part is not known until each layer’s router has chosen.</p>
+<p>The engine keeps in memory the 39 GiB that every token needs, the attention weights and the shared experts among them. It does not copy them. The GPU works on the mapped files, and their pages are locked so that the system does not give them away between tokens.</p>
+<p>A routed expert is read from its shard when a router first picks it, and then it stays in a pool in memory. The pool is 56 GiB by default on this machine, and it is locked too. When it is full, the expert that gives up its place is chosen by how often and how recently it was used.</p>
+<p>The pool holds a small part of the experts, so most tokens need some that are not in it. On three drives a generated token reads 206 to 235 of its 504 experts from disk, depending on the size of the pool. That is about 7 GiB for every token, and it is why the drives decide the speed.</p>
+</section>
+
+<section id="faster"><h2>What makes it faster.</h2>
+<p>The first measurement was 0.093 tokens per second, with most of the model on a USB SSD. This is how the same test moved from there.</p>
+<div aria-label="The same test after each change to the engine and the drives" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>The same test after each change · writing the reply, tokens per second</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Tokens per second</th></tr></thead>
+<tbody>
+<tr><th scope="row">Most of the model on a USB SSD</th><td>0.093</td></tr>
+<tr><th scope="row">All the shards on the internal drive</th><td>0.75–0.83</td></tr>
+<tr><th scope="row">+ a GPU keep-alive</th><td>1.02</td></tr>
+<tr><th scope="row">+ the experts in memory computed while the others are read</th><td>1.12</td></tr>
+<tr><th scope="row">+ a larger pool, and a better rule for which expert leaves it</th><td>1.26</td></tr>
+<tr><th scope="row">+ reader threads for each drive, and the prompt handed to the GPU in batches</th><td>1.36–1.38</td></tr>
+<tr><th scope="row">+ a second drive</th><td>1.87</td></tr>
+<tr><th scope="row">+ a third drive</th><td>2.16–2.26</td></tr>
+<tr><th scope="row">+ 56 GiB of experts in memory</th><td>2.32–2.33</td></tr>
+<tr><th scope="row">+ 60 GiB of experts in memory</th><td><strong>2.40–2.41</strong></td></tr>
+</tbody></table></div>
+<p>Several drives read a layer’s experts together. Each further drive holds a copy of the shards. The reads for a layer are one list of pieces, every drive has reader threads of its own, and each thread takes the next piece from the list when it is free. So each drive reads as fast as it can at that moment, no rates are set, and the drives finish together. Measured alone with scattered reads, the internal drive gives 12.8 GiB/s and each WD_BLACK SN8100 in its Thunderbolt 5 enclosure 6.6 GiB/s. The three together give 26 GiB/s.</p>
+<p>The GPU does not wait for a layer’s last read. The shared expert and the experts already in memory are computed while the others are being read, and each expert that had to be read is computed as soon as it has arrived.</p>
+<p>A GPU that gets its work in pieces, with waits between them, is taken for idle by its power manager, which lowers its clocks. A small job that does only arithmetic, on a queue of its own, keeps the clocks up. This keep-alive comes from our Kimi K3 engine on Metal. It took the test from 0.75–0.83 to 1.02 tokens per second.</p>
+<p>The prompt is processed a layer at a time for all its tokens. Token by token, the same experts were read again and again as they passed through the pool. A layer at a time, an expert is read once for all the tokens that use it. Each token’s arithmetic is unchanged, and both orders give the same hash. The prompt is read at 2.5 tokens per second from one drive, 3.3 from two and 4.1 from three.</p>
+<p>The engine can stay up between the turns of a chat. It keeps the experts in memory and the attention state of the positions it has computed, and for a new message it computes only the new positions. In a two-turn chat on two drives, the 18 new prompt tokens of the second message took 8.3 seconds with the 112 positions before them kept. A fresh engine given the same conversation took 28.6 seconds, after 15 seconds of starting up. The tokens and the hash were the same.</p>
+</section>
+
+<section id="time"><h2>Where a token’s time goes.</h2>
+<p>On three drives a generated token spends 70 to 75 % of its time waiting for reads and 18 to 21 % on the GPU. A token whose experts are all in memory takes 0.19 seconds, which is 5.4 tokens per second. That is what the engine takes when nothing has to be read.</p>
+<p>So more memory for experts means fewer reads and a faster reply. With 48 GiB of experts in memory the three drives gave 2.20 tokens per second, with 56 GiB 2.32 to 2.33, and with 60 GiB 2.40 to 2.41. 60 GiB was the most this machine could lock.</p>
+<p>Faster reading does the rest: 1.40 from the internal drive, 1.90 to 1.91 with one Thunderbolt drive beside it, 2.32 to 2.33 with two.</p>
+</section>
+
+<section id="left-out"><h2>Tried and left out.</h2>
+<p>Three ideas were measured and are not in the engine.</p>
+<ul class="kb-list">
+<li><strong>A list of hot experts made beforehand.</strong> A fixed list, made from another chat, kept 36 to 37 % of a token’s experts in memory. The pool that learns during the chat keeps 46 to 51 %.</li>
+<li><strong>Reading a layer’s experts ahead of its router.</strong> On one drive, a guess made before the layer’s attention names 77 % of the experts the layer then needs, and 68 to 71 % of what it reads is used. The drive is the limit here, so a wasted read costs its full time and a right one gains little.</li>
+<li><strong>The model’s own drafter.</strong> The drafter proposes 8 tokens at a time, and the model accepts 4.6 of them on average. But on this machine checking 8 tokens at once reads more from the drives for each token. In a replay of a chat’s routes it read 9.4 to 9.7 GiB a token against 8.3 to 9.1 one token at a time, even with every drafted token accepted. A drafter saves GPU time, not reads. It is for a machine that holds the experts in memory.</li>
+</ul>
+</section>
+
+<section id="limits"><h2>What is not built yet, and what is not checked.</h2>
+<ul class="kb-list">
+<li>The engine is a separate program so far, <code>ds4-ergo</code>, and it runs on Apple Metal only. It is not yet a model family of the main <code>ds4</code> program.</li>
+<li>There is no CUDA port.</li>
+<li>The drafter is not in the engine.</li>
+<li>The tokens agree with our own CPU reference, which follows the published <code>transformers</code> implementation. We have not compared them with a run of Amazon’s own implementation.</li>
+<li>These figures are one short chat on one machine. The speed of a long prompt is not measured.</li>
+</ul>
+</section>
+
+<section id="reproduce"><h2>Run it.</h2>
+<p>You need a Mac with Apple silicon and 128 GB of memory, the Xcode command line tools, Python 3, and the 4-bit build of the model from Hugging Face (<code>Amazon-FMR/Ergo</code>, 583 GiB) on a fast drive.</p>
+<pre><code>make ergo-ref ds4-ergo
+python3 tools/ergo/ergo_chat.py MODEL_DIR "What is the capital of France?"</code></pre>
+<p><code>MODEL_DIR</code> is the directory with the 65 shards and the tokenizer. Add <code>--mirror DIR</code> for a second copy of the shards on another drive. The reply is printed as it is generated. The commands that work with token ids, every switch and all the measurements are in the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md">README</a>.</p>
+</section>
+
+<section id="writers"><h2>If you are writing about this.</h2>
+<p>You are welcome to. A few things will keep the piece accurate.</p>
+<ul class="kb-list">
+<li><strong>Give the speed its machine and its drives.</strong> 2.4 tokens per second is a MacBook Pro M5 Max with 128 GB and three NVMe drives, on 3 December 2026. From the internal drive alone it is 1.40.</li>
+<li><strong>It is a short chat from a cold start.</strong> The prompt is 65 tokens and the reply 47. A long prompt has not been measured.</li>
+<li><strong>The files are the released ones.</strong> It is the 4-bit build as published, read where it is. Nothing is converted.</li>
+<li><strong>5.4 is not a chat speed.</strong> It is one token whose experts are already in memory.</li>
+<li><strong>This is our engine, not Amazon’s.</strong> Its tokens agree with our CPU reference, which follows the published <code>transformers</code> implementation. It has not been compared with a run of Amazon’s own.</li>
+</ul>
+<div class="kb-press"><p>Argonaut Labs ran Amazon Ergo, a mixture-of-experts model of 1.1 trillion parameters, on a MacBook Pro M5 Max with 128 GB of memory. Its engine on Apple Metal, built on Salvatore Sanfilippo’s ds4, reads the released 4-bit files (583 GiB) as they are: 39 GiB stay in memory, and the routed experts are read from NVMe as the router picks them. On 3 December 2026 a chat reply was generated from a cold start at 2.40 to 2.41 tokens per second with the internal SSD and two Thunderbolt 5 NVMe drives, and at 1.40 from the internal SSD alone. Every run gave the same output. The engine is a separate Metal program so far, with no CUDA port and no drafter.</p><p>A paragraph you can use as it stands. To cite the page: Argonaut Labs, “Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second”, 3 December 2026, https://argonautlabs.ai/research/ergo-m5-max.html</p></div>
+<p>For questions and corrections, <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/discussions">open a discussion on GitHub</a>.</p>
+</section>
+
+<section class="k31-evidence" id="evidence">
+<p class="eyebrow">SOURCES</p>
+<h2>Where each figure comes from.</h2>
+<ul>
+<li><a href="ergo-2026-12-03.json">The 3 December runs as JSON</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#measured-macbook-pro-m5-max-128-gb">README: every measurement, and how the figures got there</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#how-the-metal-engine-holds-the-weights">README: how the engine holds the weights</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#reading-from-several-drives">README: reading from several drives</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#tried-and-left-out">README: what was tried and left out</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#not-built-yet">README: what is not built yet</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/d5c3ab7">The code: commit d5c3ab7</a></li>
+</ul>
+<p>This engine builds on <a href="https://github.com/antirez/ds4">Salvatore Sanfilippo’s ds4</a>; ds4’s acknowledgements to llama.cpp and GGML are preserved. The model and its drafter are Amazon’s work. Argonaut Labs develops the Ergo engine and the storage experiments.</p>
+</section>
+</article>
+</main>
+<footer class="wrap"><a href="../">← Argonaut Labs research</a><a href="https://github.com/antirez/ds4">Built on Antirez’s ds4 ↗</a><div class="al-privacy-links"><a href="/privacy.html">Privacy</a><button type="button" class="al-analytics-settings" data-analytics-settings>Analytics preferences</button></div></footer>
+<script defer src="/assets/analytics.js?v=20261109"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-03",
+  "model": "Amazon Ergo (Hugging Face Amazon-FMR/Ergo, released 1 December 2026), the 4-bit (MXFP4) build: 65 safetensors shards, 583 GiB, read as released, nothing converted; a mixture of experts, 1.1 trillion parameters, 55 billion used by a token",
+  "model_layout": {
+    "layers": 64,
+    "layers_with_routed_experts": 63,
+    "routed_experts_per_layer": 256,
+    "routed_experts_used_by_a_token_per_layer": 8,
+    "shared_experts_per_layer": 1,
+    "routed_experts_gib": 535,
+    "routed_expert_mib": 34,
+    "routed_experts_used_by_a_token": 504
+  },
+  "hardware": "MacBook Pro M5 Max, 128 GB, Apple Metal; the internal SSD and two WD_BLACK SN8100 NVMe drives in Thunderbolt 5 enclosures",
+  "drives_scattered_reads_gib_per_s": {
+    "internal_ssd": 12.8,
+    "one_thunderbolt_nvme_drive": 6.6,
+    "all_three_together": 26
+  },
+  "engine": {
+    "repository": "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1",
+    "commit": "d5c3ab7",
+    "tool": "ds4-ergo (a separate program, Apple Metal only; not yet a model family of ds4)",
+    "readme": "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md"
+  },
+  "method": "one chat: a 65-token prompt, 47 tokens generated, greedy, from a cold start; each figure measured twice; the same output and the same hash of the computed streams in every run; tokens per second of the prompt pass and of generation; a pair of numbers is the range measured",
+  "memory": {
+    "needed_by_every_token_kept_in_memory_gib": 39,
+    "experts_in_memory_default_gib": 56,
+    "experts_in_memory_most_this_machine_could_lock_gib": 60
+  },
+  "results_tok_per_s": {
+    "internal_ssd": {
+      "experts_in_memory_gib": 56,
+      "prompt": 2.5,
+      "generation": 1.40
+    },
+    "internal_ssd_and_one_thunderbolt_nvme_drive": {
+      "experts_in_memory_gib": 56,
+      "prompt": 3.3,
+      "generation": [
+        1.90,
+        1.91
+      ]
+    },
+    "internal_ssd_and_two_thunderbolt_nvme_drives": {
+      "experts_in_memory_gib": 56,
+      "prompt": 4.1,
+      "generation": [
+        2.32,
+        2.33
+      ]
+    },
+    "three_drives_60_gib_of_experts_in_memory": {
+      "experts_in_memory_gib": 60,
+      "prompt": 4.1,
+      "generation": [
+        2.40,
+        2.41
+      ]
+    },
+    "three_drives_48_gib_of_experts_in_memory": {
+      "experts_in_memory_gib": 48,
+      "generation": 2.20
+    }
+  },
+  "token_with_its_experts_in_memory": {
+    "seconds": 0.19,
+    "tok_per_s": 5.4
+  },
+  "generated_token_on_three_drives": {
+    "waiting_for_reads_percent": [
+      70,
+      75
+    ],
+    "gpu_percent": [
+      18,
+      21
+    ],
+    "experts_read_from_disk_of_504": [
+      206,
+      235
+    ],
+    "read_from_disk_gib_about": 7,
+    "note": "the number of experts read depends on the memory for experts"
+  },
+  "how_the_figures_got_there_generation_tok_per_s": [
+    {
+      "step": "most of the model on a USB SSD",
+      "generation": 0.093
+    },
+    {
+      "step": "all shards on the internal drive",
+      "generation": [
+        0.75,
+        0.83
+      ]
+    },
+    {
+      "step": "a GPU keep-alive",
+      "generation": 1.02
+    },
+    {
+      "step": "the experts in memory computed while the others are read",
+      "generation": 1.12
+    },
+    {
+      "step": "a larger pool of experts in memory, and a better rule for which expert leaves it",
+      "generation": 1.26
+    },
+    {
+      "step": "reader threads for each drive, and the prompt handed to the GPU in batches",
+      "generation": [
+        1.36,
+        1.38
+      ]
+    },
+    {
+      "step": "a second drive",
+      "generation": 1.87
+    },
+    {
+      "step": "a third drive",
+      "generation": [
+        2.16,
+        2.26
+      ]
+    },
+    {
+      "step": "56 GiB of experts in memory",
+      "generation": [
+        2.32,
+        2.33
+      ]
+    },
+    {
+      "step": "60 GiB of experts in memory",
+      "generation": [
+        2.40,
+        2.41
+      ]
+    }
+  ],
+  "second_turn_of_a_chat": {
+    "new_prompt_tokens": 18,
+    "positions_kept_from_the_first_turn": 112,
+    "engine_kept_up_s": 8.3,
+    "fresh_engine_s": 28.6,
+    "fresh_engine_start_up_s": 15,
+    "drives": 2,
+    "checked": "the same tokens and the same hash of the computed streams as the fresh engine"
+  },
+  "tried_and_left_out": [
+    "a list of hot experts made beforehand, from another chat: 36-37 % of a generated token's experts in memory, against 46-51 % for the pool that fills during the chat",
+    "reading a layer's experts ahead of its router, on one drive: the guess names 77 % of the experts the layer needs, and 68-71 % of what it reads is used",
+    "the model's own drafter: the model accepts 4.6 of its 8 drafted tokens on average, but checking 8 tokens at once reads 9.4-9.7 GiB a token from the drives against 8.3-9.1 GiB one token at a time (a replay of a chat's routes, every drafted token accepted), so it is for a machine that holds the experts in memory"
+  ],
+  "notes": [
+    "every run of the chat gave the same output and the same hash of the computed streams",
+    "the engine is a separate program so far (ds4-ergo, Apple Metal only), not yet a model family of the main ds4 program",
+    "no CUDA port, and no drafter in the engine yet",
+    "the tokens agree with our own CPU reference, which follows the published transformers implementation; it has not been compared with a run of Amazon's own implementation",
+    "one short chat on one machine; the speed of a long prompt is not measured"
+  ],
+  "sources": [
+    "https://argonautlabs.ai/research/ergo-m5-max.html",
+    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#measured-macbook-pro-m5-max-128-gb",
+    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/d5c3ab7"
+  ]
+}

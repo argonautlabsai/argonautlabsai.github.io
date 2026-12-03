@@ -223,6 +223,10 @@ html { scroll-padding-top: 24px; }
 .al-hero-protocol { margin: 4px 0 26px; max-width: 46ch; font-size: .88rem; line-height: 1.55; color: #bdcbd6; }
 .al-hero-actions .al-btn { background: #ffab59; box-shadow: none; padding-inline: 24px; }
 .al-experiment-link { color: #f5faff; text-decoration: underline; text-underline-offset: .28em; padding-block: 10px; }
+/* one line of news at the top of the hero */
+.al-hero-news { margin: 0 0 24px; font-size: .88rem; line-height: 1.55; color: #bdcbd6; }
+.al-hero-news span { display: block; margin-bottom: 3px; font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb873; }
+.al-hero-news a { color: #f5faff; text-decoration: underline; text-underline-offset: .28em; }
 .al-hero-art { position: relative; grid-area: 1 / 2; margin-right: calc(-1 * clamp(24px, 4.7vw, 80px)); overflow: hidden; pointer-events: none; }
 .al-hero-creature {
   position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 54% 48%;
@@ -271,6 +275,7 @@ html { scroll-padding-top: 24px; }
   .al-hero-actions { gap: 8px 18px; }
   .al-hero-actions .al-btn { min-height: 44px; padding: 9px 17px; }
   .al-experiment-link { font-size: .94rem; }
+  .al-hero-news { margin-bottom: 18px; }
   .al-hero-art { grid-area: 2 / 1; height: clamp(125px, 30vw, 175px); margin: 0 -24px; }
   .al-hero-creature { object-position: 55% 44%; mask-image: linear-gradient(to bottom, transparent, #000 17% 83%, transparent); }
   .al-testbench-grid { grid-template-columns: minmax(0,1fr); gap: 22px; }
