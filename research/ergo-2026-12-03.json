@@ -152,7 +152,7 @@
   },
   "tried_and_left_out": [
     "a list of hot experts made beforehand, from another chat: 36-37 % of a generated token's experts in memory, against 46-51 % for the pool that fills during the chat",
-    "reading a layer's experts ahead of its router, on one drive: the guess names 77 % of the experts the layer needs, and 68-71 % of what it reads is used",
+    "reading a layer's experts ahead of its router, on one drive: the guess names 77 % of the experts the layer needs, and 68 % of what it reads is used",
     "the model's own drafter: the model accepts 4.6 of its 8 drafted tokens on average, but checking 8 tokens at once reads 9.4-9.7 GiB a token from the drives against 8.3-9.1 GiB one token at a time (a replay of a chat's routes, every drafted token accepted), so it is for a machine that holds the experts in memory"
   ],
   "notes": [

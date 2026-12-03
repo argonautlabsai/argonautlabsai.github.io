@@ -98,7 +98,7 @@
 <p>Three ideas were measured and are not in the engine.</p>
 <ul class="kb-list">
 <li><strong>A list of hot experts made beforehand.</strong> A fixed list, made from another chat, kept 36 to 37 % of a token’s experts in memory. The pool that learns during the chat keeps 46 to 51 %.</li>
-<li><strong>Reading a layer’s experts ahead of its router.</strong> On one drive, a guess made before the layer’s attention names 77 % of the experts the layer then needs, and 68 to 71 % of what it reads is used. The drive is the limit here, so a wasted read costs its full time and a right one gains little.</li>
+<li><strong>Reading a layer’s experts ahead of its router.</strong> On one drive, a guess made before the layer’s attention names 77 % of the experts the layer then needs, and 68 % of what it reads is used. The drive is the limit here, so a wasted read costs its full time and a right one gains little.</li>
 <li><strong>The model’s own drafter.</strong> The drafter proposes 8 tokens at a time, and the model accepts 4.6 of them on average. But on this machine checking 8 tokens at once reads more from the drives for each token. In a replay of a chat’s routes it read 9.4 to 9.7 GiB a token against 8.3 to 9.1 one token at a time, even with every drafted token accepted. A drafter saves GPU time, not reads. It is for a machine that holds the experts in memory.</li>
 </ul>
 </section>
@@ -145,7 +145,7 @@ python3 tools/ergo/ergo_chat.py MODEL_DIR "What is the capital of France?"</code
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#not-built-yet">README: what is not built yet</a></li>
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/d5c3ab7">The code: commit d5c3ab7</a></li>
 </ul>
-<p>This engine builds on <a href="https://github.com/antirez/ds4">Salvatore Sanfilippo’s ds4</a>; ds4’s acknowledgements to llama.cpp and GGML are preserved. The model and its drafter are Amazon’s work. Argonaut Labs develops the Ergo engine and the storage experiments.</p>
+<p>This engine builds on <a href="https://github.com/antirez/ds4">Salvatore Sanfilippo’s ds4</a>; ds4’s acknowledgements to llama.cpp and GGML are preserved. The model and its drafter are Amazon’s work. Argonaut Labs develops the Ergo engine and the storage experiments with assistance from Claude and ChatGPT, with human-led testing and review.</p>
 </section>
 </article>
 </main>
