@@ -1,0 +1,50 @@
+.ergo-opening {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 1.75rem 0 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.ergo-summary p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.ergo-summary .ergo-lede {
+  color: var(--text);
+  font-size: 1.125rem;
+  margin-bottom: 0.85rem;
+}
+
+.ergo-summary .actions {
+  margin-top: 1.25rem;
+}
+
+.ergo-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.ergo-photo figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 740px) {
+  .ergo-opening {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .ergo-photo {
+    break-inside: avoid;
+  }
+}
