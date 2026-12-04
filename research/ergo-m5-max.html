@@ -63,7 +63,7 @@
 <tr><th scope="row">One token whose experts are already in memory</th><td>—</td><td>5.4</td></tr>
 </tbody></table></div>
 <p class="table-note">The prompt is 65 tokens and the reply 47, the same chat in every run. The first three rows keep 56 GiB of experts in memory, which is the default on this machine. 60 GiB was the most the machine could lock; with 48 GiB the same three drives gave 2.20. The last row is not a run of the chat: it is a single token, 0.19 seconds, <a href="#time">once nothing has to be read</a>. Every run gave the same output and the same hash of the computed streams.</p>
-<nav aria-label="Page contents" class="k31-contents"><a href="#cuda">Two GPUs</a><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+<nav aria-label="Page contents" class="k31-contents"><a href="#cuda">Two GPUs</a><a href="#two-bit">2-bit variant</a><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
 
 <section id="cuda"><h2>On two RTX PRO 6000: 7.0 tok/s (evening update).</h2>
 <p>The same engine, ported to CUDA, runs Ergo on a workstation with two RTX PRO 6000 Blackwell Max-Q cards (96 GB each), with the model on a RAID 0 of three PCIe 5 NVMe drives. The cards hold the 39 GiB every token needs and about 147 GiB of experts between them; the rest are read from the drives as the router picks them, as on the Mac. In the fastest mode both cards work on every token: each computes its half of the rows of every dense product and holds only those rows, and each expert lives on one of the two cards.</p>
@@ -78,6 +78,31 @@
 <tr><th scope="row">A 2,947-token prompt, two cards / one card</th><td>76.0 / 51.5</td><td>—</td></tr>
 </tbody></table></div>
 <p class="table-note">The prompt is 65 tokens and the reply 47. A repeated request still reads from the drives: it passes more experts through the cards than they can hold. Every mode prints the same tokens and the same hash of the computed streams as one card does. The drafter is Amazon’s <code>Ergo-dspark</code>; the model checks its proposals in one pass and keeps only what plain decoding would have produced, and it submits only as many drafts as their expected value justifies. Reading is still 75–88 % of a generated token; the cards need 7–30 ms of it. The best setup reads 3.8 GiB from the drives for each token it writes.</p>
+</section>
+
+<section id="two-bit"><h2>A 2-bit variant: 11.3 tok/s on the same cards (4 December).</h2>
+<p>Because reading decides the speed, we also built a smaller version of the model for machines that stream experts from a drive. The 20 % of routed experts that an importance run used most (80,758 calibration tokens of chat, code, agent transcripts, translation and long context) keep their released 4-bit bytes. The other 80 % are re-quantized to about 2 bits (IQ2_XXS for an expert’s up matrix, Q2_K for its down matrix), each input column weighted by that importance. Everything that is not a routed expert is byte for byte as released. The result is 391 GiB instead of 583, and a generated token reads 1.54 GiB from the drives instead of 3.30.</p>
+<p>It is not Amazon’s release, and its output is not the release’s. The tables below say how far it moves. It runs with the CUDA engine; the Metal engine does not read it yet.</p>
+<div aria-label="The 2-bit variant on two RTX PRO 6000" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Generation tokens per second · 4 December 2026 · two RTX PRO 6000 Blackwell Max-Q, both cards on every token, the drafter, 24 GiB of host memory for experts, every file on the RAID 0 · the same chat as above · cold start / the same request repeated</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Decode tok/s</th></tr></thead>
+<tbody>
+<tr><th scope="row">The release, 4-bit (the same session)</th><td>583 GiB</td><td>5.8 / 6.9</td></tr>
+<tr><th scope="row">2-bit, the most used 20 % of experts as released (published)</th><td>391 GiB</td><td><strong>11.3 / 13.0</strong></td></tr>
+<tr><th scope="row">Every routed expert in 2 bits (for comparison)</th><td>343 GiB</td><td>15.2 / 17.5</td></tr>
+</tbody></table></div>
+<p class="table-note">This session had no fourth drive, so the 4-bit row is a little below the 6.1 / 7.0 above. A card’s memory holds 1.8 times as many 2-bit experts, and they are read in 55 % of the time.</p>
+<p><strong>What it costs.</strong> Against the release on held-out text, plain-prose perplexity rises 5.7 %, and the most likely next token is the release’s at 89.4 % of the positions the model writes. On the ds4 project’s test against answers from Amazon’s hosted Ergo (112 prompts, 2,591 answer tokens), the variant picks the hosted model’s first-choice token 96.7 % of the time:</p>
+<div aria-label="Agreement with the hosted Ergo model" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>The ds4 project’s hosted-continuation test for Ergo · its prompts and its definitions · answer perplexity of the hosted model itself: 1.040</caption>
+<thead><tr><th scope="col">Model and engine</th><th scope="col">Size</th><th scope="col">Answer perplexity</th><th scope="col">Same first-choice token</th></tr></thead>
+<tbody>
+<tr><th scope="row">The release, 4-bit, our engine</th><td>583 GiB</td><td>1.058</td><td>98.7 %</td></tr>
+<tr><th scope="row">This 2-bit variant, our engine</th><td>391 GiB</td><td>1.140</td><td><strong>96.7 %</strong></td></tr>
+<tr><th scope="row">Every routed expert in 2 bits, our engine</th><td>343 GiB</td><td>1.215</td><td>95.1 %</td></tr>
+<tr><th scope="row">The ds4 project’s 2-bit GGUF, its engine (its published figures)</th><td>343 GiB</td><td>1.292</td><td>93.7 %</td></tr>
+</tbody></table></div>
+<p class="table-note">The engines differ, so this compares the published files as each project runs them, not the two ways of quantizing. At the same size and recipe our all-2-bit build scores closer to the hosted model, but all of that lead is on the 100 short prompts; on the 12 long ones the two are level. The variant is on Hugging Face as <a href="https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive">argonautlabsai/Ergo-2bit-Argodrive</a> (its files upload on 4 December), with Amazon’s license; how it is made and measured is in the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#the-2-bit-variant">Ergo README</a>.</p>
 </section>
 
 <section id="memory"><h2>A 583 GiB model on a 128 GB laptop.</h2>
