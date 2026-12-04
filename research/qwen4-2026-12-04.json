@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-04",
+  "model": "Qwen4-35B-A3B (Hugging Face Qwen/Qwen4-35B-A3B, released 3 December 2026, Apache-2.0), run as llama.cpp's file ggml-org/Qwen4-35B-A3B-GGUF Qwen4-35B-A3B-Q4_K_M.gguf (36.0 GB) with its MTP file mtp-Qwen4-35B-A3B-Q4_K_M.gguf (1.29 GB), revision 13973011; repacked with the values unchanged (every quantized tensor copied byte for byte, merged projections split back by rows, BF16 kept, the n-gram table moved to the end of the file, the MTP block appended)",
+  "model_layout": {
+    "parameters": "35 billion, about 3.8 billion used by a token",
+    "layers": 40,
+    "layer_pattern": "three gated delta-net layers, then one attention layer, repeated",
+    "routed_experts": 256,
+    "routed_experts_used_by_a_token": 8,
+    "other": "hyper-connections, an n-gram table (its rows read from the drive), a multi-token prediction (MTP) block, a 1M-token context",
+    "architecture": "that of Qwen3.8-Flash-Next at smaller widths"
+  },
+  "hardware": "two RTX PRO 6000 Blackwell Max-Q (96 GB each); the same workstation as the Qwen3.8-Flash-Next runs of 2 December",
+  "engine": {
+    "repository": "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1",
+    "commit": "b44a73b",
+    "tool": "ds4 (command line) and ds4-bench",
+    "readme": "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md",
+    "mode": "--exact: the --quality prompt pass, bit for bit, with the default decode kernels, which are FP32-accurate",
+    "drafters": "MTP (the model's own block, --mtp); lookup (drafts copied from the context, DS4_QWEN4_COPY=1)"
+  },
+  "method": "--exact, greedy (--temp 0); the command line with --ctx 32768; every figure is the median of three runs (the individual runs are not in this file); tokens per second of generation, and of the prompt pass in ds4-bench",
+  "card_modes": {
+    "one_card": "one card",
+    "both_cards": "DS4_CUDA_STREAM_SPLIT=auto DS4_CUDA_TP2=1 --gpu-devices 0,1 --gpu-vram auto: every weight on both cards, the second card helping on every token"
+  },
+  "prompts": {
+    "code_rewrite": {
+      "tokens": 2925,
+      "generated": 2000,
+      "answer": "a code rewrite, thinking off"
+    },
+    "prose_summary": {
+      "tokens": 3771,
+      "generated": 414,
+      "answer": "a prose summary"
+    }
+  },
+  "results_tok_per_s_median": {
+    "one_card": {
+      "code_rewrite_mtp_lookup": 532.1,
+      "code_rewrite_mtp": 288.9,
+      "code_rewrite_plain": 204.0,
+      "prose_summary_mtp_lookup": 255.2,
+      "prose_summary_mtp": 255.4,
+      "prose_summary_plain": 203.5
+    },
+    "both_cards": {
+      "code_rewrite_mtp_lookup": 740.5,
+      "code_rewrite_mtp": 291.2,
+      "code_rewrite_plain": 229.7,
+      "prose_summary_mtp_lookup": 259.6,
+      "prose_summary_mtp": 260.1,
+      "prose_summary_plain": 228.7
+    }
+  },
+  "ds4_bench_tok_per_s_median": {
+    "context": [
+      "2K",
+      "8K",
+      "32K"
+    ],
+    "one_card": {
+      "decode_no_drafter": [
+        208.7,
+        208.0,
+        204.4
+      ],
+      "prompt_pass": [
+        2603,
+        2551,
+        2760
+      ]
+    },
+    "both_cards": {
+      "decode_no_drafter": [
+        231.4,
+        229.9,
+        225.7
+      ],
+      "prompt_pass": [
+        2565,
+        4872,
+        5353
+      ]
+    }
+  },
+  "llama_cpp_same_file_and_cards": {
+    "commit": "c59af87",
+    "tool": "llama-bench tg128 -ngl 99 (from an empty context)",
+    "one_card_tok_per_s": 191.3,
+    "both_cards_sm_layer_tok_per_s": 188.0,
+    "ds4_exact_decode_at_2k_faster_percent": {
+      "one_card": 9,
+      "both_cards": 23
+    }
+  },
+  "why_two_cards_add_11_percent": {
+    "weights_read_per_token_gb": 2.6,
+    "weights_read_at_full_bandwidth_ms": 1.45,
+    "dependent_kernel_launches_per_token": 1044,
+    "time_per_launch_us": 4.3,
+    "token_on_one_card_ms": 4.8,
+    "second_card_takes": "the attention queries, half of the output head, and the shared expert while the first card runs the routed experts; each piece computed with the one-card kernel, so the output is bit-identical",
+    "qwen38_flash_next_same_machine_2026_12_02": {
+      "weights_read_per_token_gb": 6.6,
+      "plain_tok_per_s": {
+        "one_card": 144,
+        "both_cards": 172
+      },
+      "mtp_lookup_tok_per_s": {
+        "one_card": 318,
+        "both_cards": 476
+      },
+      "runs": "https://argonautlabs.ai/research/qwen38-2026-12-02.json"
+    }
+  },
+  "macbook_pro_m5_max": {
+    "hardware": "MacBook Pro M5 Max, 128 GB, Apple Metal",
+    "commit": "b44a73b",
+    "method": "--exact, greedy, median of three runs",
+    "ds4_bench_tok_per_s": {
+      "context": [
+        "2K",
+        "8K",
+        "32K"
+      ],
+      "decode_no_drafter": [
+        105.0,
+        103.1,
+        null
+      ],
+      "prompt_pass": [
+        1385,
+        1349,
+        null
+      ]
+    },
+    "results_tok_per_s": {
+      "code_rewrite_mtp_lookup": 246.8,
+      "code_rewrite_mtp": 128.3,
+      "code_rewrite_plain": 100.5,
+      "prose_summary_mtp": 118.8,
+      "prose_summary_plain": 101.2
+    },
+    "llama_cpp_metal_tg128_tok_per_s": 97.7,
+    "metal_exact": "--exact also uses FP32 tiles for the experts' prompt products, because Metal's --quality tiles stage their operands in half precision"
+  },
+  "notes": [
+    "the answers are byte-identical in all 18 runs of each prompt (one card and both cards, plain / MTP / MTP + lookup, three rounds)",
+    "one card, both cards, the layer split, MTP and MTP + lookup print the same tokens and the same logit hashes; drafts are kept only where plain decoding would have produced them",
+    "the lookup drafter finds nothing to copy in the prose summary",
+    "the default prompt pass uses half-precision expert tiles and is not exact (top-1 changes at 2-5 % of prompt positions over 40 layers); no figure here uses it",
+    "against a CPU reference (ds4 --cpu: ggml dequantization, double sums) the CUDA and Metal --exact paths agree to a KL divergence of about 1e-6 with the same top token at every position of the chat and code sets, until the first router near-tie",
+    "llama.cpp picks the same top token as our engine at 89-99.6 % of positions, and is exactly as far from our CPU reference as from our engine: the gap is llama.cpp's 8-bit activations",
+    "router near-ties: where a layer's 8th and 9th experts differ by about 5e-5, two paths that are not bit-identical can pick differently and the text then drifts; on the mixed test text the first is at position 19, layer 20, a gap of 4.7e-5; 'exact' means FP32-accurate, not bit-identical to another engine",
+    "llama-bench tg128 starts from an empty context; the ds4-bench decode figures are with 2K, 8K and 32K of context filled",
+    "not done yet: full tensor parallelism (each card holding only its own heads and experts); CUDA graphs and fused paths for fewer launches a token; images (the vision encoder)"
+  ],
+  "sources": [
+    "https://argonautlabs.ai/research/qwen4.html",
+    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#results",
+    "https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/b44a73b"
+  ]
+}
