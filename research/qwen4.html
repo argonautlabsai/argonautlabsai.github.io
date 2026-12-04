@@ -62,12 +62,28 @@
 <tr><th scope="row">A 32K-token prompt</th><td>2,760</td><td><strong>5,353</strong></td></tr>
 </tbody></table></div>
 <p class="table-note">Our two-card figures are the engine’s fastest mode, with every weight on both cards and both working on every token. llama.cpp’s two-card figure is its layer split (<code>-sm layer</code>), at the pinned commit c59af87 with <code>-ngl 99</code>. Its tg128 test starts from an empty context; ours is measured with 2K already filled. The code rewrite is 2,000 tokens written after a 2,925-token prompt, with the model’s thinking off. The prose summary is 414 tokens after a 3,771-token prompt. All 18 runs of each prompt (one card and two, three drafter settings, three rounds) gave the same answer, byte for byte. The MacBook Pro figures are <a href="#mac">further down</a>.</p>
-<nav aria-label="Page contents" class="k31-contents"><a href="#model">The model and the file</a><a href="#writing">What is written</a><a href="#cards">Two cards, one token</a><a href="#llamacpp">Against llama.cpp</a><a href="#reading">Reading a prompt</a><a href="#exact">What exact means</a><a href="#mac">MacBook Pro</a><a href="#checked">What is checked</a><a href="#not-done">Not done yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+<nav aria-label="Page contents" class="k31-contents"><a href="#model">The model and the file</a><a href="#full-tp">Full tensor parallelism</a><a href="#writing">What is written</a><a href="#cards">Two cards, one token</a><a href="#llamacpp">Against llama.cpp</a><a href="#reading">Reading a prompt</a><a href="#exact">What exact means</a><a href="#mac">MacBook Pro</a><a href="#checked">What is checked</a><a href="#not-done">Not done yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
 
 <section id="model"><h2>The model, and the file we run.</h2>
 <p>Qwen released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> on 3 December 2026 under the Apache-2.0 license. It is a mixture of experts with 35 billion parameters, about 3.8 billion of which are used by a token. It has 40 layers: three gated delta-net layers, then one attention layer, repeated. It has 256 routed experts, of which a token uses 8. It also has hyper-connections, a table of n-gram embeddings, a multi-token prediction (MTP) block and a context of 1M tokens.</p>
 <p>That is the architecture of Qwen3.8-Flash-Next at smaller widths. So Qwen 4 runs on the same path in our engine, with the same two-card modes and the same drafters as <a href="qwen38-two-gpus.html">Qwen3.8-Flash-Next</a>.</p>
 <p>We run llama.cpp’s 4-bit file, <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org/Qwen4-35B-A3B-GGUF</a> in its Q4_K_M build (36.0 GB), with its MTP file (1.29 GB). Its values are the reference, and nothing is re-quantized. A script changes the file’s layout, not its numbers. Every quantized tensor is copied byte for byte. llama.cpp’s merged projections are split back into their parts by rows. The BF16 weights stay BF16. The n-gram table moves to the end of the file, and the engine reads its rows from the drive. The MTP block is appended. Each tensor is checked against the source after it is written.</p>
+</section>
+
+<section id="full-tp"><h2>Full tensor parallelism: the model on two 24 GB cards (evening update).</h2>
+<p>In the mode above, each of the two cards holds every weight. Added the same evening, <strong>full tensor parallelism</strong> divides every layer between the cards instead: each card holds only the attention and delta-net heads it computes, with their caches and state, half of the routed experts, half of the output head, and a small replicated part (0.98 GiB: norms, router, hyper-connection weights). A card then holds <strong>10.84 GiB</strong> of weights instead of 20.9. With another process leaving only 24 GB free on each card, the model ran with at most 13.0 GiB a card and decoded at 226 tokens per second. This is the mode for a model of this architecture too large for one card, and for two smaller cards.</p>
+<p>It keeps the output bit for bit: nothing is summed across the cards. Every value is computed whole on one card with the kernel one card would use, the cards hand each other finished rows, and both form the sum of a token’s eight experts in the one-card order. A token takes 81 hand-overs, about 1.7 MiB each way.</p>
+<div aria-label="Full tensor parallelism against the other card modes" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Tokens per second · 4 December 2026 (evening) · two RTX PRO 6000 Blackwell Max-Q · <code>--exact</code>, greedy, median of three runs · every mode gave the same output</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Both cards, every weight on both</th><th scope="col">Layers split</th><th scope="col">Full tensor parallel</th></tr></thead>
+<tbody>
+<tr><th scope="row">Weights a card</th><td>20.9 GiB</td><td>20.9 GiB each</td><td>9.5 / 10.1 GiB</td><td><strong>10.84 GiB each</strong></td></tr>
+<tr><th scope="row">Decode with 2K of context</th><td>208.6</td><td><strong>231.5</strong></td><td>206.0</td><td>225.9</td></tr>
+<tr><th scope="row">Code rewrite, with the model’s own drafter</th><td>288.3</td><td>291.8</td><td>—</td><td><strong>319.3</strong></td></tr>
+<tr><th scope="row">Code rewrite, with both drafters</th><td>529.8</td><td><strong>741.6</strong></td><td>—</td><td>605.7</td></tr>
+<tr><th scope="row">Reading a 2K / 32K-token prompt</th><td>2,610 / 2,756</td><td>2,566 / <strong>5,299</strong></td><td>2,608 / 4,322</td><td><strong>3,094</strong> / 3,417</td></tr>
+</tbody></table></div>
+<p class="table-note">For this 35B model, which fits one card, the mode with every weight on both cards stays the default; full tensor parallelism is switched on with <code>DS4_QWEN4_FULL_TP=1</code>. Its fair comparison is the layer split, the other way to run a model larger than one card: it decodes about 10 % faster than the split, and reads long prompts about 20 % slower. With the model’s own drafter it is the fastest of all the modes. Each card still runs the whole matrix’s shape for the prompt’s dense products, because the GPU library rounds a half-height product differently, which is why long prompts gain less. Details: <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#full-tensor-parallelism">README, full tensor parallelism</a>.</p>
 </section>
 
 <section id="writing"><h2>What is being written decides the speed.</h2>
@@ -153,7 +169,6 @@
 
 <section id="not-done"><h2>Not done yet.</h2>
 <ul class="kb-list">
-<li><strong>Full tensor parallelism.</strong> Each card would hold only its own heads and experts. That is for models larger than one card, and for two smaller cards. It is being built.</li>
 <li><strong>Fewer kernel launches a token.</strong> The decode step as a CUDA graph, and fused paths for this file’s K-quant and BF16 weights.</li>
 <li><strong>Images.</strong> The engine does not run the model’s vision encoder yet.</li>
 </ul>
