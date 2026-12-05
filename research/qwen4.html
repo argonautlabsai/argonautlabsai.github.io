@@ -4,8 +4,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="light dark" name="color-scheme"/>
-<title>Qwen 4 on our engine: 231 tok/s on two GPUs, 741 with drafters, and 105 on a MacBook Pro — Argonaut Labs</title>
-<meta content="Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 231 tok/s on two cards and 209 on one (llama.cpp 188 and 191), a code rewrite at 741 with both drafters, 105 on the Mac, every figure FP32-accurate." name="description"/>
+<title>Qwen 4 on our engine: 261 tok/s on two GPUs, 365 with MTP, 754 with both drafters, and 105 on a MacBook Pro — Argonaut Labs</title>
+<meta content="Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 261 tok/s on two cards and 233 on one (llama.cpp 188 and 191), a code rewrite at 365 with the model’s MTP drafter and 754 with both drafters, 105 on the Mac, images with --vision, every figure FP32-accurate." name="description"/>
 <link href="https://argonautlabs.ai/research/qwen4.html" rel="canonical"/>
 <link href="../assets/cinematic/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../styles.css?v=20261106-bronze" rel="stylesheet"/>
@@ -14,18 +14,18 @@
 <link href="../assets/kimi-build.css?v=20261119b" rel="stylesheet"/>
 <meta content="article" property="og:type"/>
 <meta content="Argonaut Labs" property="og:site_name"/>
-<meta content="Qwen 4 on our engine: 231 tok/s on two GPUs, 741 with drafters, and 105 on a MacBook Pro" property="og:title"/>
-<meta content="Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 231 tok/s on two cards and 209 on one (llama.cpp 188 and 191), a code rewrite at 741 with both drafters, 105 on the Mac, every figure FP32-accurate." property="og:description"/>
+<meta content="Qwen 4 on our engine: 261 tok/s on two GPUs, 365 with MTP, 754 with both drafters, and 105 on a MacBook Pro" property="og:title"/>
+<meta content="Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 261 tok/s on two cards and 233 on one (llama.cpp 188 and 191), a code rewrite at 365 with the model’s MTP drafter and 754 with both drafters, 105 on the Mac, images with --vision, every figure FP32-accurate." property="og:description"/>
 <meta content="https://argonautlabs.ai/research/qwen4.html" property="og:url"/>
 <meta content="https://argonautlabs.ai/assets/argonaut-workstation-1600.jpg" property="og:image"/>
 <meta content="Two NVIDIA RTX PRO 6000 Blackwell GPUs mounted above the workstation’s Hyper M.2 expansion card." property="og:image:alt"/>
 <meta content="2026-12-04" property="article:published_time"/>
-<meta content="2026-12-04" property="article:modified_time"/>
+<meta content="2026-12-05" property="article:modified_time"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Qwen 4 on our engine: 231 tok/s on two GPUs, 741 with drafters, and 105 on a MacBook Pro" name="twitter:title"/>
-<meta content="Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 231 tok/s on two cards and 209 on one (llama.cpp 188 and 191), a code rewrite at 741 with both drafters, 105 on the Mac, every figure FP32-accurate." name="twitter:description"/>
+<meta content="Qwen 4 on our engine: 261 tok/s on two GPUs, 365 with MTP, 754 with both drafters, and 105 on a MacBook Pro" name="twitter:title"/>
+<meta content="Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 261 tok/s on two cards and 233 on one (llama.cpp 188 and 191), a code rewrite at 365 with the model’s MTP drafter and 754 with both drafters, 105 on the Mac, images with --vision, every figure FP32-accurate." name="twitter:description"/>
 <meta content="https://argonautlabs.ai/assets/argonaut-workstation-1600.jpg" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Qwen 4 on our engine: 231 tok/s on two GPUs, 741 with drafters, and 105 on a MacBook Pro", "description": "Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 231 tok/s on two cards and 209 on one (llama.cpp 188 and 191), a code rewrite at 741 with both drafters, 105 on the Mac, every figure FP32-accurate.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Argonaut Labs", "url": "https://argonautlabs.ai/"}, "publisher": {"@type": "Organization", "name": "Argonaut Labs"}, "mainEntityOfPage": "https://argonautlabs.ai/research/qwen4.html", "image": "https://argonautlabs.ai/assets/argonaut-workstation-1600.jpg"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Qwen 4 on our engine: 261 tok/s on two GPUs, 365 with MTP, 754 with both drafters, and 105 on a MacBook Pro", "description": "Qwen4-35B-A3B in llama.cpp’s 4-bit file on one and two RTX PRO 6000 GPUs and a MacBook Pro M5 Max: decode at 261 tok/s on two cards and 233 on one (llama.cpp 188 and 191), a code rewrite at 365 with the model’s MTP drafter and 754 with both drafters, 105 on the Mac, images with --vision, every figure FP32-accurate.", "datePublished": "2026-12-04", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "Argonaut Labs", "url": "https://argonautlabs.ai/"}, "publisher": {"@type": "Organization", "name": "Argonaut Labs"}, "mainEntityOfPage": "https://argonautlabs.ai/research/qwen4.html", "image": "https://argonautlabs.ai/assets/argonaut-workstation-1600.jpg"}</script>
 <meta content="#f5f4ef" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#191c1b" media="(prefers-color-scheme: dark)" name="theme-color"/><link rel="stylesheet" href="/assets/analytics.css?v=20261109">
 </head>
 <body>
@@ -38,31 +38,33 @@
 <article>
 <header class="k31-intro">
 <p class="eyebrow">ARGODRIVE DS4 / QWEN 4</p>
-<h1>Qwen 4 on our engine: 231 tok/s on two GPUs, 741 with drafters, and 105 on a MacBook Pro.</h1><p class="k31-hardware-line">Two RTX PRO 6000 Blackwell Max-Q, 96 GB each · a MacBook Pro M5 Max with 128 GB · llama.cpp’s 4-bit file, 36.0 GB, its values unchanged.</p>
-<p class="k31-lede">Qwen released Qwen4-35B-A3B on 3 December 2026 under the Apache-2.0 license. It is a mixture of experts with 35 billion parameters, of which a token uses about 3.8 billion. It has the architecture of Qwen3.8-Flash-Next at smaller widths, so it runs on the same path in our engine, with the same two-card modes and drafters. We run llama.cpp’s 4-bit file of the model and change its layout, not its numbers. On 4 December we measured it on two cards, on one, and on a laptop.</p>
-<p class="k31-product">With no drafter the model decodes at <strong>231 tokens per second</strong> on two cards and 209 on one, with 2K of context. llama.cpp, on the same file and cards, decodes at 188 on two and 191 on one. Asked to rewrite code, the model wrote <strong>741 tokens per second</strong> on two cards with both drafters. On a MacBook Pro M5 Max it decodes at <strong>105 tokens per second</strong>, against 97.7 for llama.cpp. Every figure is in the engine’s new <code>--exact</code> mode, which is FP32-accurate throughout. On the cards, all 18 runs of each prompt gave the same text, byte for byte.</p>
-<p class="k31-byline">By <a href="../#about">Argonaut Labs</a> · Published <time datetime="2026-12-04">4 December 2026</time> · Built on Salvatore Sanfilippo’s ds4, with Tom Fairfield’s Qwen kernels</p>
+<h1>Qwen 4 on our engine: 261 tok/s on two GPUs, 365 with MTP, 754 with both drafters, and 105 on a MacBook Pro.</h1><p class="k31-hardware-line">Two RTX PRO 6000 Blackwell Max-Q, 96 GB each · a MacBook Pro M5 Max with 128 GB · llama.cpp’s 4-bit file, 36.0 GB, its values unchanged.</p>
+<p class="k31-lede">Qwen released Qwen4-35B-A3B on 3 December 2026 under the Apache-2.0 license. It is a mixture of experts with 35 billion parameters, of which a token uses about 3.8 billion. It has the architecture of Qwen3.8-Flash-Next at smaller widths, so it runs on the same path in our engine, with the same two-card modes and drafters. We run llama.cpp’s 4-bit file of the model and change its layout, not its numbers. On 4 December we measured it on two cards, on one, and on a laptop; on 5 December we measured it on the cards again, with a faster release.</p>
+<p class="k31-product">With no drafter the model decodes at <strong>261 tokens per second</strong> on two cards and 233 on one, with 2K of context. llama.cpp, on the same file and cards, decodes at 188 on two and 191 on one. Asked to rewrite code, the model wrote <strong>365 tokens per second</strong> on two cards with its own drafter, each card holding half of the model, and <strong>754</strong> with both drafters and every weight on both cards. On a MacBook Pro M5 Max it decodes at <strong>105 tokens per second</strong>, against 97.7 for llama.cpp. It also reads images, on the cards and on the Mac. Every figure is in the engine’s new <code>--exact</code> mode, which is FP32-accurate throughout. On the cards, every run of a prompt gave the same text, byte for byte, in every card mode.</p>
+<p class="k31-byline">By <a href="../#about">Argonaut Labs</a> · Published <time datetime="2026-12-04">4 December 2026</time> · Updated <time datetime="2026-12-05">5 December</time> · Built on Salvatore Sanfilippo’s ds4, with Tom Fairfield’s Qwen kernels</p>
 <div class="actions"><a class="button primary" href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1">Get the engine ↗</a><a class="text-link" href="#reproduce">Run it ↓</a><a class="text-link" href="#writers">If you are writing about this ↓</a></div>
 </header>
+<aside aria-label="Updated 5 December 2026" class="k31-limit"><strong>Updated 5 December 2026.</strong> Every figure on the cards is re-measured on a new release, whose text output is the previous release’s, bit for bit, in every card mode and with every drafter. <strong>Decode:</strong> a token now takes 784 kernel launches instead of 1,044, which raises decode at 2K from 208.7 to 232.7 tokens per second on one card and from 231.4 to 260.8 on two. <strong>Full tensor parallelism:</strong> the shared expert runs beside the routed experts, the experts’ hand-over and their sum are one kernel, and the prompt pass computes only each card’s rows of the dense products: decode at 2K from 225.9 to 251.3, the code rewrite with the model’s drafter from 319.3 to 364.8, a 32K prompt from 3,417 to 4,026. <strong>Images:</strong> the engine now reads images with <code>--vision</code>, on CUDA and on Apple Metal (<a href="#images">below</a>). The MacBook Pro text figures are those of 4 December.</aside>
 <div aria-label="Qwen 4 on one and on two RTX PRO 6000 cards" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
-<caption>Tokens per second · 4 December 2026 · two RTX PRO 6000 Blackwell Max-Q · <code>--exact</code>, greedy, median of three runs · commit b44a73b</caption>
-<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Two cards</th></tr></thead>
+<caption>Tokens per second · 5 December 2026 · two RTX PRO 6000 Blackwell Max-Q · <code>--exact</code>, greedy, median of three runs · commit fdc132a</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Two cards, every weight on both</th><th scope="col">Two cards, full tensor parallel</th></tr></thead>
 <tbody>
-<tr><th colspan="3" scope="colgroup">Decoding with no drafter · ds4-bench</th></tr>
-<tr><th scope="row">With 2K of context</th><td>208.7</td><td><strong>231.4</strong></td></tr>
-<tr><th scope="row">With 32K of context</th><td>204.4</td><td>225.7</td></tr>
-<tr><th scope="row">llama.cpp on the same file (llama-bench tg128)</th><td>191.3</td><td>188.0</td></tr>
-<tr><th colspan="3" scope="colgroup">Writing an answer · ds4 command line</th></tr>
-<tr><th scope="row">Code rewrite, with both drafters</th><td>532.1</td><td><strong>740.5</strong></td></tr>
-<tr><th scope="row">Code rewrite, with the model’s own drafter</th><td>288.9</td><td>291.2</td></tr>
-<tr><th scope="row">Code rewrite, no drafter</th><td>204.0</td><td>229.7</td></tr>
-<tr><th scope="row">Prose summary, with the model’s own drafter</th><td>255.4</td><td>260.1</td></tr>
-<tr><th scope="row">Prose summary, no drafter</th><td>203.5</td><td>228.7</td></tr>
-<tr><th colspan="3" scope="colgroup">Reading a prompt · ds4-bench</th></tr>
-<tr><th scope="row">A 32K-token prompt</th><td>2,760</td><td><strong>5,353</strong></td></tr>
+<tr><th colspan="4" scope="colgroup">Decoding with no drafter · ds4-bench</th></tr>
+<tr><th scope="row">With 2K of context</th><td>232.7</td><td><strong>260.8</strong></td><td>251.3</td></tr>
+<tr><th scope="row">With 32K of context</th><td>226.4</td><td>257.5</td><td>245.2</td></tr>
+<tr><th scope="row">llama.cpp on the same file (llama-bench tg128)</th><td>191.3</td><td colspan="2">188.0</td></tr>
+<tr><th colspan="4" scope="colgroup">Writing an answer · ds4 command line</th></tr>
+<tr><th scope="row">Code rewrite, with both drafters</th><td>524.8</td><td><strong>753.9</strong></td><td>659.8</td></tr>
+<tr><th scope="row">Code rewrite, with the model’s own drafter</th><td>297.8</td><td>301.6</td><td><strong>364.8</strong></td></tr>
+<tr><th scope="row">Code rewrite, no drafter</th><td>228.8</td><td>258.3</td><td>249.3</td></tr>
+<tr><th scope="row">Prose summary, with the model’s own drafter</th><td>263.7</td><td>270.1</td><td><strong>317.0</strong></td></tr>
+<tr><th scope="row">Prose summary, no drafter</th><td>227.3</td><td>257.0</td><td>248.9</td></tr>
+<tr><th colspan="4" scope="colgroup">Reading a prompt · ds4-bench</th></tr>
+<tr><th scope="row">A 2K-token prompt</th><td>2,556</td><td>2,527</td><td><strong>3,505</strong></td></tr>
+<tr><th scope="row">A 32K-token prompt</th><td>2,707</td><td><strong>5,270</strong></td><td>4,026</td></tr>
 </tbody></table></div>
-<p class="table-note">Our two-card figures are the engine’s fastest mode, with every weight on both cards and both working on every token. llama.cpp’s two-card figure is its layer split (<code>-sm layer</code>), at the pinned commit c59af87 with <code>-ngl 99</code>. Its tg128 test starts from an empty context; ours is measured with 2K already filled. The code rewrite is 2,000 tokens written after a 2,925-token prompt, with the model’s thinking off. The prose summary is 414 tokens after a 3,771-token prompt. All 18 runs of each prompt (one card and two, three drafter settings, three rounds) gave the same answer, byte for byte. The MacBook Pro figures are <a href="#mac">further down</a>.</p>
-<nav aria-label="Page contents" class="k31-contents"><a href="#model">The model and the file</a><a href="#full-tp">Full tensor parallelism</a><a href="#writing">What is written</a><a href="#cards">Two cards, one token</a><a href="#llamacpp">Against llama.cpp</a><a href="#reading">Reading a prompt</a><a href="#exact">What exact means</a><a href="#mac">MacBook Pro</a><a href="#checked">What is checked</a><a href="#not-done">Not done yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+<p class="table-note">Our engine has two ways to use both cards. With every weight on both, both cards work on every token; it is the default for this model, which fits one card. In <a href="#full-tp">full tensor parallelism</a> each card holds only half of the model. llama.cpp’s two-card figure is its layer split (<code>-sm layer</code>), at the pinned commit c59af87 with <code>-ngl 99</code>. Its tg128 test starts from an empty context; ours is measured with 2K already filled. The code rewrite is 2,000 tokens written after a 2,925-token prompt, with the model’s thinking off. The prose summary is 414 tokens after a 3,771-token prompt. Every run of a prompt gave the same answer, byte for byte: the code rewrite 27 times and the summary 18 (one card and both two-card modes, each drafter setting, three rounds). The MacBook Pro figures are <a href="#mac">further down</a>.</p>
+<nav aria-label="Page contents" class="k31-contents"><a href="#model">The model and the file</a><a href="#full-tp">Full tensor parallelism</a><a href="#writing">What is written</a><a href="#cards">Two cards, one token</a><a href="#llamacpp">Against llama.cpp</a><a href="#reading">Reading a prompt</a><a href="#exact">What exact means</a><a href="#mac">MacBook Pro</a><a href="#images">Reading images</a><a href="#checked">What is checked</a><a href="#not-done">Not done yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
 
 <section id="model"><h2>The model, and the file we run.</h2>
 <p>Qwen released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> on 3 December 2026 under the Apache-2.0 license. It is a mixture of experts with 35 billion parameters, about 3.8 billion of which are used by a token. It has 40 layers: three gated delta-net layers, then one attention layer, repeated. It has 256 routed experts, of which a token uses 8. It also has hyper-connections, a table of n-gram embeddings, a multi-token prediction (MTP) block and a context of 1M tokens.</p>
@@ -70,55 +72,62 @@
 <p>We run llama.cpp’s 4-bit file, <a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">ggml-org/Qwen4-35B-A3B-GGUF</a> in its Q4_K_M build (36.0 GB), with its MTP file (1.29 GB). Its values are the reference, and nothing is re-quantized. A script changes the file’s layout, not its numbers. Every quantized tensor is copied byte for byte. llama.cpp’s merged projections are split back into their parts by rows. The BF16 weights stay BF16. The n-gram table moves to the end of the file, and the engine reads its rows from the drive. The MTP block is appended. Each tensor is checked against the source after it is written.</p>
 </section>
 
-<section id="full-tp"><h2>Full tensor parallelism: the model on two 24 GB cards (evening update).</h2>
-<p>In the mode above, each of the two cards holds every weight. Added the same evening, <strong>full tensor parallelism</strong> divides every layer between the cards instead: each card holds only the attention and delta-net heads it computes, with their caches and state, half of the routed experts, half of the output head, and a small replicated part (0.98 GiB: norms, router, hyper-connection weights). A card then holds <strong>10.84 GiB</strong> of weights instead of 20.9. With another process leaving only 24 GB free on each card, the model ran with at most 13.0 GiB a card and decoded at 226 tokens per second. This is the mode for a model of this architecture too large for one card, and for two smaller cards.</p>
-<p>It keeps the output bit for bit: nothing is summed across the cards. Every value is computed whole on one card with the kernel one card would use, the cards hand each other finished rows, and both form the sum of a token’s eight experts in the one-card order. A token takes 81 hand-overs, about 1.7 MiB each way.</p>
+<section id="full-tp"><h2>Full tensor parallelism: the model on two 24 GB cards.</h2>
+<p>In the default two-card mode, each card holds every weight. <strong>Full tensor parallelism</strong> divides every layer between the cards instead: each card holds only the attention and delta-net heads it computes, with their caches and state, half of the routed experts, half of the output head, and a replicated part of 1.01 GiB (norms, router, hyper-connection weights, the shared experts, the layers’ output projections and a few smaller pieces). A card then holds <strong>10.87 GiB</strong> of weights instead of 20.9. On 4 December, with another process leaving only 24 GB free on each card, the model ran bit-identical to one card with at most 13.0 GiB a card at 8K of context. With the 5 December release, <code>ds4-bench</code> peaks at 13.1 GiB a card at 8K and 17.0 GiB at 32K. This is the mode for a model of this architecture too large for one card, and for two smaller cards.</p>
+<p>It keeps the output bit for bit: nothing is summed across the cards. Every value is computed whole on one card with the kernel one card would use, the cards hand each other finished rows, and both form the sum of a token’s eight experts in the one-card order. A layer hands over twice: the heads’ output, and the experts’ rows. For the prompt’s dense products each card computes only its own rows, with GPU library kernels it checks at first use to give the rows of the whole product bit for bit.</p>
 <div aria-label="Full tensor parallelism against the other card modes" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
-<caption>Tokens per second · 4 December 2026 (evening) · two RTX PRO 6000 Blackwell Max-Q · <code>--exact</code>, greedy, median of three runs · every mode gave the same output</caption>
-<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Both cards, every weight on both</th><th scope="col">Layers split</th><th scope="col">Full tensor parallel</th></tr></thead>
+<caption>Tokens per second · 5 December 2026 · two RTX PRO 6000 Blackwell Max-Q · <code>--exact</code>, greedy, median of three runs · every mode gave the same output</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Both cards, every weight on both</th><th scope="col">Layers split</th><th scope="col">Full tensor parallel</th><th scope="col">Full tensor parallel, with a placement</th></tr></thead>
 <tbody>
-<tr><th scope="row">Weights a card</th><td>20.9 GiB</td><td>20.9 GiB each</td><td>9.5 / 10.1 GiB</td><td><strong>10.84 GiB each</strong></td></tr>
-<tr><th scope="row">Decode with 2K of context</th><td>208.6</td><td><strong>231.5</strong></td><td>206.0</td><td>225.9</td></tr>
-<tr><th scope="row">Code rewrite, with the model’s own drafter</th><td>288.3</td><td>291.8</td><td>—</td><td><strong>319.3</strong></td></tr>
-<tr><th scope="row">Code rewrite, with both drafters</th><td>529.8</td><td><strong>741.6</strong></td><td>—</td><td>605.7</td></tr>
-<tr><th scope="row">Reading a 2K / 32K-token prompt</th><td>2,610 / 2,756</td><td>2,566 / <strong>5,299</strong></td><td>2,608 / 4,322</td><td><strong>3,094</strong> / 3,417</td></tr>
+<tr><th scope="row">Weights a card</th><td>20.9 GiB</td><td>20.9 GiB each</td><td>9.5 / 10.1 GiB</td><td><strong>10.87 GiB each</strong></td><td>10.87 GiB each</td></tr>
+<tr><th scope="row">Card memory at 32K (ds4-bench peak)</th><td>26.8 GiB</td><td>26.8 GiB each</td><td>15.5 / 16.2 GiB</td><td><strong>17.0 GiB each</strong></td><td>17.0 GiB each</td></tr>
+<tr><th scope="row">Decode with 2K / 8K / 32K of context</th><td>232.7 / 231.9 / 226.4</td><td><strong>260.8 / 263.5 / 257.5</strong></td><td>238.1 / 237.0 / 231.5</td><td>251.3 / 250.4 / 245.2</td><td>248.8 / 247.9 / 243.1</td></tr>
+<tr><th scope="row">Reading a 2K / 8K / 32K-token prompt</th><td>2,556 / 2,493 / 2,707</td><td>2,527 / <strong>4,800 / 5,270</strong></td><td>2,583 / 3,921 / 4,289</td><td><strong>3,505</strong> / 3,692 / 4,026</td><td>3,593 / 3,769 / 4,140</td></tr>
+<tr><th scope="row">Code rewrite, no drafter</th><td>228.8</td><td><strong>258.3</strong></td><td>—</td><td>249.3</td><td>—</td></tr>
+<tr><th scope="row">Code rewrite, with the model’s own drafter</th><td>297.8</td><td>301.6</td><td>—</td><td><strong>364.8</strong></td><td>—</td></tr>
+<tr><th scope="row">Code rewrite, with both drafters</th><td>524.8</td><td><strong>753.9</strong></td><td>—</td><td>659.8</td><td>—</td></tr>
+<tr><th scope="row">Prose summary, no drafter / the model’s own drafter</th><td>227.3 / 263.7</td><td><strong>257.0</strong> / 270.1</td><td>—</td><td>248.9 / <strong>317.0</strong></td><td>—</td></tr>
 </tbody></table></div>
-<p class="table-note">For this 35B model, which fits one card, the mode with every weight on both cards stays the default; full tensor parallelism is switched on with <code>DS4_QWEN4_FULL_TP=1</code>. Its fair comparison is the layer split, the other way to run a model larger than one card: it decodes about 10 % faster than the split, and reads long prompts about 20 % slower. With the model’s own drafter it is the fastest of all the modes. Each card still runs the whole matrix’s shape for the prompt’s dense products, because the GPU library rounds a half-height product differently, which is why long prompts gain less. Details: <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#full-tensor-parallelism">README, full tensor parallelism</a>.</p>
+<p class="table-note">For this 35B model, which fits one card, the mode with every weight on both cards stays the default; full tensor parallelism is switched on with <code>DS4_QWEN4_FULL_TP=1</code>. The prompt is read in 2,048-token chunks at 8K and 8,192-token chunks at 32K.</p>
+<p><strong>Where it stands.</strong> Decode in full tensor parallelism is 8 % faster than one card and 4 % slower than the default two-card mode, which keeps every weight on both cards and hands over less. Two of the 5 December decode changes, the delta-net layer’s front in one launch and the router’s product and its choice of experts in one launch, do not apply in full tensor parallelism yet. With the model’s own drafter it is the fastest of the three modes in the command-line tests: 365 against 302 on the code rewrite, 317 against 270 on the summary. A drafter’s verify step of two or three rows reads more expert weights, and those are what full tensor parallelism divides. With both drafters the default two-card mode is faster: it divides a wide block’s rows between two cards that hold every weight, while full tensor parallelism runs the replicated work of every row on both cards. It reads a 2K prompt fastest of all the modes, and from 8K on it is slower than the default two-card mode and the layer split, which overlap whole chunks or layers instead of handing over twice a layer. Against the layer split, the other way to run a model larger than one card, it decodes about 6 % faster.</p>
+<p><strong>Expert placement.</strong> Which experts a card owns decides how evenly the cards share the experts’ work. With the default halves of the experts, on a 2K chunk of the (Italian) bench prompt the slower card has 13.6 % more expert work, and the faster one waits. A placement file (<code>DS4_QWEN4_FTP_PLACEMENT</code>, off by default) sets which experts each card owns, layer by layer, from the router’s choices on a calibration text; the output stays the same. It pays only for text like the calibration text. Calibrated on English documents, Italian prose (not the bench text) and C code, the bench prompt’s excess falls to 5.0 % and the prompt pass gains 2 to 3 %, while decode loses 1 % to the extra kernel. Calibrated on C code alone, the excess on the bench prompt grows to 15.9 %.</p>
+<p>Not supported in full tensor parallelism yet: session snapshots, directional steering, <code>--ssd-streaming</code> and batched sessions. Details: <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#full-tensor-parallelism">README, full tensor parallelism</a>.</p>
 </section>
 
 <section id="writing"><h2>What is being written decides the speed.</h2>
 <p>Without a drafter the model writes one token per step. A drafter guesses tokens ahead, and the model checks the guesses in a step it had to run anyway. A guess is kept only where plain decoding would have produced it, so the text does not change.</p>
-<p>The model comes with its own drafter, its MTP block. On one card it takes the code rewrite from 204 to 289 tokens per second, and the prose summary from 204 to 255.</p>
-<p>The second drafter is ours, and it needs no model. It proposes tokens copied from earlier in the context. That helps where an answer repeats its prompt, as a rewrite of code does: with both drafters the code rewrite is written at 532 tokens per second on one card and 741 on two. In the prose summary it finds nothing to copy. With both drafters the summary runs at 255.2 on one card and 259.6 on two, against 255.4 and 260.1 with the model’s drafter alone.</p>
+<p>The model comes with its own drafter, its MTP block. On one card it takes the code rewrite from 229 to 298 tokens per second, and the prose summary from 227 to 264. On two cards it gains most in <a href="#full-tp">full tensor parallelism</a>: 365 on the code rewrite and 317 on the summary.</p>
+<p>The second drafter is ours, and it needs no model. It proposes tokens copied from earlier in the context. That helps where an answer repeats its prompt, as a rewrite of code does: with both drafters the code rewrite is written at 525 tokens per second on one card and 754 on two. Prose gives it little to copy: on 4 December the summary ran as fast with both drafters as with the model’s drafter alone (255.2 against 255.4 tokens per second on one card). On 5 December the summary was run without it.</p>
 </section>
 
-<section id="cards"><h2>Why two cards add 11 %, not twice as much.</h2>
-<p>A generated token reads 2.6 GB of weights. At the card’s full bandwidth that takes about 1.45 ms. But a token is also a chain of 1,044 kernels, each waiting for the one before, and the card spends about 4.3 µs on each. So a token takes 4.8 ms on one card, and most of that is the chain of launches, not the reading.</p>
-<p>The second card holds every weight and takes whole pieces of a token: the attention queries, half of the output head and, new for Qwen 4, the shared expert while the first card runs the routed experts. Each piece is computed with the kernel one card would use, so the output is the same bit for bit. With 2K of context, two cards decode at 231.4 tokens per second against 208.7 on one: 11 % more.</p>
-<p>Qwen3.8-Flash-Next reads 6.6 GB of weights a token, and on the same machine it gained more from the second card: 144 to 172 tokens per second without a drafter, and 318 to 476 with both drafters, on 2 December. Fewer launches a token for Qwen 4 is on the list of what is <a href="#not-done">not done yet</a>.</p>
+<section id="cards"><h2>Why two cards add 12 %, not twice as much.</h2>
+<p>A generated token reads 2.6 GB of weights. At the card’s full bandwidth that takes about 1.45 ms. But a token is also a chain of 784 kernels, each waiting for the one before. A token takes 4.3 ms on one card, and most of that is the chain of launches, not the reading.</p>
+<p>The second card holds every weight and takes whole pieces of a token: the attention queries, half of the output head and, new for Qwen 4, the shared expert while the first card runs the routed experts. Each piece is computed with the kernel one card would use, so the output is the same bit for bit. With 2K of context, two cards decode at 260.8 tokens per second against 232.7 on one: 12 % more.</p>
+<p>On 4 December the chain was 1,044 kernels long. The 5 December release folds steps together: the residual combine into the norm that follows it, the delta-net layer’s front with its norms into one launch, the router’s product and its choice of experts into one launch. That took decode at 2K from 208.7 to 232.7 tokens per second on one card and from 231.4 to 260.8 on two, with the same output bit for bit.</p>
+<p>Qwen3.8-Flash-Next reads 6.6 GB of weights a token, and on the same machine it gained more from the second card: 144 to 172 tokens per second without a drafter, and 318 to 476 with both drafters, on 2 December. Fewer launches still, with the decode step as a CUDA graph, is on the list of what is <a href="#not-done">not done yet</a>.</p>
 </section>
 
 <section id="llamacpp"><h2>Against llama.cpp on the same file.</h2>
-<p>We ran llama.cpp on the same file and the same cards, at the pinned commit c59af87, with <code>llama-bench</code>’s tg128 test and every layer on the GPU (<code>-ngl 99</code>). It decodes at 191.3 tokens per second on one card, and at 188.0 on two with its layer split (<code>-sm layer</code>). Our engine decodes at 208.7 on one card and 231.4 on two: 9 % and 23 % faster.</p>
-<p>The two tests differ in one condition. tg128 starts from an empty context. Our figures are measured with 2K of context already filled. With 8K and 32K filled, our two-card figures are 229.9 and 225.7.</p>
+<p>We ran llama.cpp on the same file and the same cards, at the pinned commit c59af87, with <code>llama-bench</code>’s tg128 test and every layer on the GPU (<code>-ngl 99</code>). It decodes at 191.3 tokens per second on one card, and at 188.0 on two with its layer split (<code>-sm layer</code>). Our engine decodes at 232.7 on one card and 260.8 on two: 22 % and 39 % faster.</p>
+<p>The two tests differ in one condition. tg128 starts from an empty context. Our figures are measured with 2K of context already filled. With 8K and 32K filled, our two-card figures are 263.5 and 257.5.</p>
 <p>The two engines also differ in their arithmetic. llama.cpp uses 8-bit activations; our <code>--exact</code> mode is FP32-accurate. <a href="#checked">What that changes in the output</a> is below.</p>
 </section>
 
 <section id="reading"><h2>Reading a prompt.</h2>
 <div aria-label="Qwen 4 decoding and prompt reading by context length" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
-<caption>Tokens per second · 4 December 2026 · ds4-bench · <code>--exact</code>, median of three runs</caption>
-<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Two cards</th></tr></thead>
+<caption>Tokens per second · 5 December 2026 · ds4-bench · <code>--exact</code>, median of three runs</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">One card</th><th scope="col">Two cards, every weight on both</th><th scope="col">Two cards, full tensor parallel</th></tr></thead>
 <tbody>
-<tr><th colspan="3" scope="colgroup">Decoding with the context filled to</th></tr>
-<tr><th scope="row">2K tokens</th><td>208.7</td><td><strong>231.4</strong></td></tr>
-<tr><th scope="row">8K tokens</th><td>208.0</td><td>229.9</td></tr>
-<tr><th scope="row">32K tokens</th><td>204.4</td><td>225.7</td></tr>
-<tr><th colspan="3" scope="colgroup">Reading a prompt of</th></tr>
-<tr><th scope="row">2K tokens</th><td>2,603</td><td>2,565</td></tr>
-<tr><th scope="row">8K tokens</th><td>2,551</td><td>4,872</td></tr>
-<tr><th scope="row">32K tokens</th><td>2,760</td><td><strong>5,353</strong></td></tr>
+<tr><th colspan="4" scope="colgroup">Decoding with the context filled to</th></tr>
+<tr><th scope="row">2K tokens</th><td>232.7</td><td><strong>260.8</strong></td><td>251.3</td></tr>
+<tr><th scope="row">8K tokens</th><td>231.9</td><td>263.5</td><td>250.4</td></tr>
+<tr><th scope="row">32K tokens</th><td>226.4</td><td>257.5</td><td>245.2</td></tr>
+<tr><th colspan="4" scope="colgroup">Reading a prompt of</th></tr>
+<tr><th scope="row">2K tokens</th><td>2,556</td><td>2,527</td><td><strong>3,505</strong></td></tr>
+<tr><th scope="row">8K tokens</th><td>2,493</td><td>4,800</td><td>3,692</td></tr>
+<tr><th scope="row">32K tokens</th><td>2,707</td><td><strong>5,270</strong></td><td>4,026</td></tr>
 </tbody></table></div>
-<p>A prompt of 2K tokens is read as fast on one card as on two. At 8K and 32K tokens two cards read it 1.9 times as fast as one.</p>
+<p>A prompt of 2K tokens is read as fast on one card as with every weight on both cards; full tensor parallelism, which divides each layer’s products between the cards, reads it 1.4 times as fast. At 8K and 32K tokens, two cards with every weight on both read it 1.9 times as fast as one. The prompt is read in 2,048-token chunks at 8K and 8,192-token chunks at 32K.</p>
 <p>These are the rates of the <code>--exact</code> prompt pass, which computes the experts’ products with FP32-accurate tiles. The default prompt pass is faster and is not exact, so no figure on this page uses it.</p>
 </section>
 
@@ -156,12 +165,33 @@
 <p class="table-note">The prompts are the ones used on the cards. With no drafter the laptop decodes 7 % faster than llama.cpp’s Metal build on the same file; as on the cards, tg128 starts from an empty context and ours is measured with 2K filled.</p>
 </section>
 
+<section id="images"><h2>Reading images.</h2>
+<p>Since 5 December the engine reads images for Qwen 4, on CUDA and on Apple Metal. The model sees with the vision tower of Qwen3.8-Flash-Next (Qwen3-VL). The encoder file is ggml-org’s <code>mmproj-Qwen4-35B-A3B-Q8_0.gguf</code> (614 MB), passed with <code>--vision</code>. The server takes OpenAI <code>image_url</code> parts and Anthropic image blocks; the command line takes <code>/read FILE</code>. An image is resized to at most <strong>1,024 image tokens</strong> by default; <code>DS4_QWEN4_IMAGE_MAX_TOKENS</code> raises the cap (llama.cpp’s default is 4,096). Text is not affected: a text-only request gives the same answer, byte for byte, with and without <code>--vision</code>.</p>
+<div aria-label="Reading an A4 page on one RTX PRO 6000" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>One RTX PRO 6000 Blackwell Max-Q · 5 December 2026 · <code>--exact</code> · an A4 page of 1414 × 2000 pixels (JPEG)</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">1,024-token cap (default)</th><th scope="col">4,096-token cap</th></tr></thead>
+<tbody>
+<tr><th scope="row">Image tokens</th><td>988</td><td>2,728</td></tr>
+<tr><th scope="row">Encoder alone</th><td><strong>85 ms</strong></td><td>365 ms</td></tr>
+<tr><th scope="row">Encode, with JPEG decoding and resizing</th><td>148 ms</td><td>423 ms</td></tr>
+<tr><th scope="row">Time to first token (encode and the prompt pass)</th><td>0.61 s</td><td>1.48 s</td></tr>
+<tr><th scope="row">Decode after it</th><td>244 tok/s</td><td>233 tok/s</td></tr>
+<tr><th scope="row">Card memory above a server without <code>--vision</code> (32K context, peak)</th><td>+1.0 GiB</td><td>+1.8 GiB</td></tr>
+</tbody></table></div>
+<p class="table-note">The prompt pass is of 1,039 and 2,779 tokens. The encoder’s weights take 0.57 GiB of the extra memory; the rest is its working memory, which grows with the largest image encoded.</p>
+<p><strong>Synthetic invoices.</strong> We made invoices for the test, with invented names, sort codes and account numbers: a clean A4 page, the page photographed (rotated, shaded, noisy, saved at JPEG quality 65), that photo at 12 megapixels, a 1024 × 1440 PNG, and a page sent with its PDF text. The sort code, the account number, the supplier, the bank, the invoice number and the total were read exactly in all five, at both caps. A bar chart and a table screenshot were read correctly. Asked which invoices were due on or before 1 December, the model added one due on 2 December. On the MacBook Pro the invoices’ sort codes and account numbers were read exactly too.</p>
+<p><strong>A misread.</strong> A small test image of 640 × 480 pixels that says “ORBIT 4729” is read as “ORBIT 47299”, by our engine and by llama.cpp alike: it is the model’s reading of this image with these files, not the engine’s.</p>
+<p><strong>Against Transformers and llama.cpp.</strong> On five images that no engine resizes, our engine’s image rows agree with those of Transformers’ vision tower, run in FP32 with the same weights, to a worst row cosine of 0.99999. llama.cpp’s rows, from the same files, differ from that reference by 6 to 18 % (relative RMS), because its quantized products take 8-bit activations, as in the text model.</p>
+<p>On one image and a text-only request, both two-card modes, with and without the model’s drafter, gave the one-card answers byte for byte. A wider test on two cards is <a href="#not-done">not done yet</a>.</p>
+</section>
+
 <section id="checked"><h2>What is checked, and what is not.</h2>
 <ul class="kb-list">
 <li><strong>Against a CPU reference.</strong> <code>ds4 --cpu</code> decodes the same file with ggml’s own dequantization and sums in double precision. The <code>--exact</code> paths on CUDA and on Metal agree with it to a KL divergence of about 1e-6, with the same top token at every position of our chat and code sets, until the first router near-tie.</li>
 <li><strong>Against llama.cpp.</strong> On the same file llama.cpp picks the same top token as our engine at 89 to 99.6 % of positions. It is exactly as far from our CPU reference as from our engine. So the gap is llama.cpp’s 8-bit activations, not our kernels.</li>
 <li><strong>Router near-ties.</strong> Each layer’s router picks 8 experts for a token. Where its 8th and 9th choices differ by about 5e-5, any two paths that are not bit-identical can pick differently, and the rest of that text then drifts. On our mixed test text the first such tie is at position 19, in layer 20, with a gap of 4.7e-5. So “exact” here means FP32-accurate, never reduced precision. It does not mean bit-identical to another engine.</li>
-<li><strong>Card modes and drafters.</strong> One card, both cards, the layer split, the model’s drafter and both drafters print the same tokens and the same logit hashes: a draft is kept only where plain decoding would have produced it. In the table, all 18 runs of each prompt gave the same answer, byte for byte.</li>
+<li><strong>Card modes and drafters.</strong> One card, both two-card modes, the layer split, the model’s drafter and both drafters print the same tokens and the same logit hashes: a draft is kept only where plain decoding would have produced it. In the tables, every run of a prompt gave the same answer, byte for byte: the code rewrite 27 times, the summary 18.</li>
+<li><strong>The 5 December release against the one before.</strong> On one card, with every weight on both cards, and in full tensor parallelism (with and without a placement), the new release is bit-identical to one card at the previous release: decode on five test sets (3,585 teacher-forced steps, every row’s bytes), the prompt pass of the same sets (3,590 rows), a 12K-token prompt with sparse attention, <code>ds4-bench</code>’s hashes at 2K, 8K and 32K, and the command line’s answers with each drafter setting.</li>
 <li><strong>The reference is the file.</strong> These checks compare with the 4-bit file as ggml decodes it, not with the Qwen team’s own implementation of the model.</li>
 <li>These are single-chat figures from one workstation and one laptop. This is our build of llama.cpp’s file in our engine, not the Qwen team’s service.</li>
 </ul>
@@ -169,8 +199,8 @@
 
 <section id="not-done"><h2>Not done yet.</h2>
 <ul class="kb-list">
-<li><strong>Fewer kernel launches a token.</strong> The decode step as a CUDA graph, and fused paths for this file’s K-quant and BF16 weights.</li>
-<li><strong>Images.</strong> The engine does not run the model’s vision encoder yet.</li>
+<li><strong>Fewer kernel launches a token.</strong> The decode step as a CUDA graph; and, in full tensor parallelism, the delta-net front and the router’s product and choice of experts in one launch each, which one card and the default two-card mode already use.</li>
+<li><strong>Images.</strong> A wider test on two cards and with the model’s drafter: one image so far.</li>
 </ul>
 </section>
 
@@ -181,21 +211,26 @@ hf download ggml-org/Qwen4-35B-A3B-GGUF Qwen4-35B-A3B-Q4_K_M.gguf mtp-Qwen4-35B-
 python3 gguf-tools/qwen4_gguf_repack.py --model qwen4/Qwen4-35B-A3B-Q4_K_M.gguf \
     --mtp qwen4/mtp-Qwen4-35B-A3B-Q4_K_M.gguf --out qwen4/Qwen4-35B-A3B-Q4_K_M-ds4.gguf --bf16 keep
 ./ds4 -m qwen4/Qwen4-35B-A3B-Q4_K_M-ds4.gguf --exact --temp 0 --ctx 32768 -p "..."</code></pre>
-<p>On a Mac with Apple silicon, build with <code>make ds4 ds4-server ds4-bench</code>. For both cards, with every weight on both, put <code>DS4_CUDA_STREAM_SPLIT=auto DS4_CUDA_TP2=1</code> before the command and add <code>--gpu-devices 0,1 --gpu-vram auto</code>. <code>--mtp</code> turns on the model’s drafter, and <code>DS4_QWEN4_COPY=1</code> adds the drafter that copies from the context. The <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md">Qwen 4 README</a> has the settings and the tables, and the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md">Qwen3.8 README</a> describes the card modes and the drafters.</p>
+<p>On a Mac with Apple silicon, build with <code>make ds4 ds4-server ds4-bench</code>. For both cards, with every weight on both, put <code>DS4_CUDA_STREAM_SPLIT=auto DS4_CUDA_TP2=1</code> before the command and add <code>--gpu-devices 0,1 --gpu-vram auto</code>; for full tensor parallelism, use <code>DS4_QWEN4_FULL_TP=1</code> in place of <code>DS4_CUDA_TP2=1</code>. <code>--mtp</code> turns on the model’s drafter, and <code>DS4_QWEN4_COPY=1</code> adds the drafter that copies from the context. <code>ds4-server</code> names the model <code>qwen4-35b-a3b</code>, with <code>-chat</code> (thinking off) and <code>-reasoner</code> aliases. For images, download the encoder and start the server with it:</p>
+<pre><code>hf download ggml-org/Qwen4-35B-A3B-GGUF mmproj-Qwen4-35B-A3B-Q8_0.gguf --local-dir qwen4
+./ds4-server -m qwen4/Qwen4-35B-A3B-Q4_K_M-ds4.gguf --exact --ctx 32768 --vision qwen4/mmproj-Qwen4-35B-A3B-Q8_0.gguf</code></pre>
+<p>The <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md">Qwen 4 README</a> has the settings, the tables and the image path, and the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md">Qwen3.8 README</a> describes the card modes and the drafters.</p>
 </section>
 
 <section id="writers"><h2>If you are writing about this.</h2>
 <p>You are welcome to. A few things will keep the piece accurate.</p>
 <ul class="kb-list">
-<li><strong>Give a speed its test and its date.</strong> 231 tokens per second is decoding with no drafter on two RTX PRO 6000 cards, with 2K of context, on 4 December 2026. One card gives 209. 741 is a code rewrite with both drafters on two cards.</li>
-<li><strong>The 741 is the good case.</strong> One of the drafters copies from the prompt, and a rewrite repeats its prompt. With only the model’s own drafter the same rewrite is written at 291, and prose at 260.</li>
-<li><strong>The second card adds 11 %, not twice as much.</strong> A token is a chain of 1,044 dependent kernel launches, and the launches, not the reading of weights, take most of its time. Across the decoding tests the second card adds from under 1 % to 39 %; for a long prompt it reads 1.9 times as fast.</li>
-<li><strong>Mind the context in the llama.cpp comparison.</strong> The file and the cards are the same: 191.3 and 188.0 tokens per second for llama.cpp, 208.7 and 231.4 for ours. llama-bench’s tg128 starts from an empty context; ours is at 2K.</li>
+<li><strong>Give a speed its test, its card mode and its date.</strong> 261 tokens per second is decoding with no drafter on two RTX PRO 6000 cards in the mode with every weight on both, with 2K of context, on 5 December 2026. One card gives 233. 754 is a code rewrite with both drafters on two cards, with every weight on both; 365 is the same rewrite with the model’s own drafter, on two cards in full tensor parallelism.</li>
+<li><strong>The 754 is the good case.</strong> One of the drafters copies from the prompt, and a rewrite repeats its prompt. With only the model’s own drafter the same rewrite is written at 302 with every weight on both cards and 365 in full tensor parallelism; prose at 270 and 317.</li>
+<li><strong>The second card adds 12 %, not twice as much.</strong> A token is a chain of 784 dependent kernel launches, and the launches, not the reading of weights, take most of its time. With every weight on both cards, the second card adds from 1 % to 44 % across the decoding tests; for a long prompt it reads 1.9 times as fast.</li>
+<li><strong>Mind the context in the llama.cpp comparison.</strong> The file and the cards are the same: 191.3 and 188.0 tokens per second for llama.cpp, 232.7 and 260.8 for ours. llama-bench’s tg128 starts from an empty context; ours is at 2K.</li>
+<li><strong>The MacBook Pro figures are of 4 December.</strong> The 5 December release was measured on the cards.</li>
+<li><strong>The invoices in the image test are synthetic,</strong> made for the test with invented names and numbers. One small test image was misread, the same way by llama.cpp.</li>
 <li><strong>“Exact” means FP32-accurate.</strong> It does not mean bit-identical to llama.cpp or any other engine. At a router near-tie two engines can choose different experts.</li>
 <li><strong>The file is llama.cpp’s, with its values unchanged.</strong> It is ggml-org’s 4-bit Q4_K_M file, not the Qwen team’s release. We change its layout, not its numbers.</li>
 <li><strong>This is our build, not the Qwen team’s service.</strong></li>
 </ul>
-<div class="kb-press"><p>Argonaut Labs ran Qwen4-35B-A3B, released by Qwen on 3 December 2026, in llama.cpp’s 4-bit file with its values unchanged, on one workstation with two 96 GB RTX PRO 6000 Blackwell Max-Q GPUs and on a MacBook Pro M5 Max with 128 GB. On 4 December 2026, in an FP32-accurate mode of its engine built on Salvatore Sanfilippo’s ds4, the model decoded at 231 tokens per second on two cards and 209 on one with no drafter, against 188 and 191 for llama.cpp on the same file and cards. A code rewrite was written at 741 tokens per second on two cards with the model’s own MTP drafter and a drafter that copies from the context. The MacBook Pro decoded at 105 tokens per second. On the cards, every run of a prompt gave the same text.</p><p>A paragraph you can use as it stands. To cite the page: Argonaut Labs, “Qwen 4 on our engine: 231 tok/s on two GPUs, 741 with drafters, and 105 on a MacBook Pro”, 4 December 2026, https://argonautlabs.ai/research/qwen4.html</p></div>
+<div class="kb-press"><p>Argonaut Labs ran Qwen4-35B-A3B, released by Qwen on 3 December 2026, in llama.cpp’s 4-bit file with its values unchanged, on one workstation with two 96 GB RTX PRO 6000 Blackwell Max-Q GPUs and on a MacBook Pro M5 Max with 128 GB. On 5 December 2026, in an FP32-accurate mode of its engine built on Salvatore Sanfilippo’s ds4, the model decoded at 261 tokens per second on two cards and 233 on one with no drafter, against 188 and 191 for llama.cpp on the same file and cards. A code rewrite was written at 365 tokens per second on two cards with the model’s own MTP drafter, each card holding half of the model, and at 754 with that drafter and a drafter that copies from the context. On 4 December the MacBook Pro decoded at 105 tokens per second. The engine also reads images with the model’s vision encoder, on the cards and on the Mac. On the cards, every run of a prompt gave the same text.</p><p>A paragraph you can use as it stands. To cite the page: Argonaut Labs, “Qwen 4 on our engine: 261 tok/s on two GPUs, 365 with MTP, 754 with both drafters, and 105 on a MacBook Pro”, 4 December 2026, updated 5 December 2026, https://argonautlabs.ai/research/qwen4.html</p></div>
 <p>For questions and corrections, <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/discussions">open a discussion on GitHub</a>.</p>
 </section>
 
@@ -203,16 +238,21 @@ python3 gguf-tools/qwen4_gguf_repack.py --model qwen4/Qwen4-35B-A3B-Q4_K_M.gguf 
 <p class="eyebrow">SOURCES</p>
 <h2>Where each figure comes from.</h2>
 <ul>
-<li><a href="qwen4-2026-12-04.json">The 4 December runs as JSON</a></li>
-<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#results">README: the tables, and why both cards add 11 %</a></li>
+<li><a href="qwen4-2026-12-05.json">The 5 December runs as JSON</a></li>
+<li><a href="qwen4-2026-12-04.json">The 4 December runs as JSON (the MacBook Pro figures, and the cards before the update)</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#what-changed-on-5-december-2026">README: what changed on 5 December 2026</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#results">README: the tables, and why both cards add 12 %</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#full-tensor-parallelism">README: full tensor parallelism, where it stands, and expert placement</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#images">README: images, the timings and the reading tests</a></li>
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#getting-the-model-ready">README: the file, and how it is repacked</a></li>
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#running-it">README: <code>--exact</code> and the other settings</a></li>
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#checks">README: the checks, and router near-ties</a></li>
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen4/README.md#not-done-yet">README: what is not done yet</a></li>
 <li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/qwen38/README.md">The Qwen3.8 README: the card modes and the drafters</a></li>
-<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/b44a73b">The code: commit b44a73b</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/fdc132a">The code: commit fdc132a (5 December)</a></li>
+<li><a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/tree/b44a73b">The code of 4 December, for the MacBook Pro figures: commit b44a73b</a></li>
 </ul>
-<p>This port builds on <a href="https://github.com/antirez/ds4">Salvatore Sanfilippo’s ds4</a> and on <a href="https://github.com/fairfieldt/ds4">Tom Fairfield’s kernel work</a> for the Qwen3.8 architecture, which Qwen 4 shares; ds4’s acknowledgements to llama.cpp and GGML are preserved. The model and its MTP block are the Qwen team’s work, and the 4-bit file is llama.cpp’s (ggml-org). Argonaut Labs develops the Qwen 4 port, the two-card modes and <code>--exact</code> with assistance from Claude and ChatGPT, with human-led testing and review.</p>
+<p>This port builds on <a href="https://github.com/antirez/ds4">Salvatore Sanfilippo’s ds4</a> and on <a href="https://github.com/fairfieldt/ds4">Tom Fairfield’s kernel work</a> for the Qwen3.8 architecture, which Qwen 4 shares; ds4’s acknowledgements to llama.cpp and GGML are preserved. The model, its MTP block and its vision tower are the Qwen team’s work, and the 4-bit file and the image encoder file are llama.cpp’s (ggml-org). Argonaut Labs develops the Qwen 4 port, the two-card modes and <code>--exact</code> with assistance from Claude and ChatGPT, with human-led testing and review.</p>
 </section>
 </article>
 </main>
