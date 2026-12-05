@@ -44,7 +44,7 @@
 <div class="ergo-summary">
 <p class="ergo-lede">Amazon’s released 4-bit Ergo weights occupy <strong>583 GiB</strong>. We ran them on a MacBook Pro M5 Max with <strong>128 GB of unified memory</strong> by reading experts from NVMe as the model selected them.</p>
 <p>With the expert cache fixed at 56 GiB, adding two Thunderbolt 5 SSDs took generation from <strong>1.40 to 2.32–2.33 tok/s</strong>. With the same drives and a 60 GiB cache, the two cold runs reached <strong>2.40 and 2.41 tok/s</strong>.</p>
-<div class="actions"><a class="button primary" href="#reproduce">Run it on a Mac</a><a class="text-link" href="ergo-2026-12-03.json">Benchmark data</a></div>
+<div class="actions"><a class="button primary" href="#reproduce">Run it on a Mac</a><a class="text-link" href="https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive">2-bit weights on Hugging Face ↗</a><a class="text-link" href="ergo-2026-12-03.json">Benchmark data</a></div>
 </div>
 <figure class="ergo-photo">
 <img src="../assets/ergo-macbook-tb5.webp" width="1280" height="664" alt="Two silver, finned SSD enclosures cabled to a closed MacBook Pro."/>
@@ -81,6 +81,7 @@
 </section>
 
 <section id="two-bit"><h2>A 2-bit variant: 11.3 tok/s on the same cards (4 December).</h2>
+<p><strong>Weights:</strong> <a href="https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive">argonautlabsai/Ergo-2bit-Argodrive</a> on Hugging Face (391 GiB, Amazon’s license) · Amazon’s original 4-bit release: <a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo</a> (583 GiB). The 2-bit files run only on this engine (CUDA or Apple Metal); they are not GGUF.</p>
 <p>Because reading decides the speed, we also built a smaller version of the model for machines that stream experts from a drive. The 20 % of routed experts that an importance run used most (80,758 calibration tokens of chat, code, agent transcripts, translation and long context) keep their released 4-bit bytes. The other 80 % are re-quantized to about 2 bits (IQ2_XXS for an expert’s up matrix, Q2_K for its down matrix), each input column weighted by that importance. Everything that is not a routed expert is byte for byte as released. The result is 391 GiB instead of 583, and a generated token reads 1.54 GiB from the drives instead of 3.30.</p>
 <p>It is not Amazon’s release, and its output is not the release’s. The tables below say how far it moves. It runs with the CUDA engine and, since 5 December, with the Metal engine on the MacBook Pro.</p>
 <div aria-label="The 2-bit variant on two RTX PRO 6000" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
@@ -92,7 +93,7 @@
 <tr><th scope="row">Every routed expert in 2 bits (for comparison)</th><td>343 GiB</td><td>15.2 / 17.5</td></tr>
 </tbody></table></div>
 <p class="table-note">This session had no fourth drive, so the 4-bit row is a little below the 6.1 / 7.0 above. A card’s memory holds 1.8 times as many 2-bit experts, and they are read in 55 % of the time.</p>
-<p><strong>On the MacBook Pro M5 Max</strong>, the same chat with 60 GiB of experts in memory, the variant is the fastest way to run Ergo on the laptop: <strong>3.14 tok/s from a cold start and 3.27 repeated</strong> on the three drives, against 2.40 / 2.51 for the release measured in the same session. The Metal engine’s 2-bit products give exactly the results of the documented CPU order, and its replies stay as close to the CUDA engine’s as the release’s do.</p>
+<p><strong>On the MacBook Pro M5 Max</strong>, the same chat with 60 GiB of experts in memory, the variant (<a href="https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive">weights</a>) is the fastest way to run Ergo on the laptop: <strong>3.14 tok/s from a cold start and 3.27 repeated</strong> on the three drives, against 2.40 / 2.51 for the release measured in the same session. The Metal engine’s 2-bit products give exactly the results of the documented CPU order, and its replies stay as close to the CUDA engine’s as the release’s do.</p>
 <div aria-label="The 2-bit variant on a MacBook Pro M5 Max" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
 <caption>Generation tokens per second · 4 December 2026 · MacBook Pro M5 Max, 128 GB, Apple Metal · 60 GiB of experts in memory · the same chat · cold start / repeated</caption>
 <thead><tr><th scope="col">Drives</th><th scope="col">The release, 4-bit</th><th scope="col">2-bit, 20 % as released (published)</th><th scope="col">Every expert in 2 bits</th></tr></thead>
@@ -112,7 +113,7 @@
 <tr><th scope="row">Every routed expert in 2 bits, our engine</th><td>343 GiB</td><td>1.215</td><td>95.1 %</td></tr>
 <tr><th scope="row">The ds4 project’s 2-bit GGUF, its engine (its published figures)</th><td>343 GiB</td><td>1.292</td><td>93.7 %</td></tr>
 </tbody></table></div>
-<p class="table-note">The engines differ, so this compares the published files as each project runs them, not the two ways of quantizing. At the same size and recipe our all-2-bit build scores closer to the hosted model, but all of that lead is on the 100 short prompts; on the 12 long ones the two are level. The variant is on Hugging Face as <a href="https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive">argonautlabsai/Ergo-2bit-Argodrive</a> (its files upload on 4 December), with Amazon’s license; how it is made and measured is in the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#the-2-bit-variant">Ergo README</a>.</p>
+<p class="table-note">The engines differ, so this compares the published files as each project runs them, not the two ways of quantizing. At the same size and recipe our all-2-bit build scores closer to the hosted model, but all of that lead is on the 100 short prompts; on the 12 long ones the two are level. The variant is on Hugging Face as <a href="https://huggingface.co/argonautlabsai/Ergo-2bit-Argodrive">argonautlabsai/Ergo-2bit-Argodrive</a>, with Amazon’s license; how it is made and measured is in the <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#the-2-bit-variant">Ergo README</a>.</p>
 </section>
 
 <section id="memory"><h2>A 583 GiB model on a 128 GB laptop.</h2>
