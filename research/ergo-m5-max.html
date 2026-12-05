@@ -82,7 +82,7 @@
 
 <section id="two-bit"><h2>A 2-bit variant: 11.3 tok/s on the same cards (4 December).</h2>
 <p>Because reading decides the speed, we also built a smaller version of the model for machines that stream experts from a drive. The 20 % of routed experts that an importance run used most (80,758 calibration tokens of chat, code, agent transcripts, translation and long context) keep their released 4-bit bytes. The other 80 % are re-quantized to about 2 bits (IQ2_XXS for an expert’s up matrix, Q2_K for its down matrix), each input column weighted by that importance. Everything that is not a routed expert is byte for byte as released. The result is 391 GiB instead of 583, and a generated token reads 1.54 GiB from the drives instead of 3.30.</p>
-<p>It is not Amazon’s release, and its output is not the release’s. The tables below say how far it moves. It runs with the CUDA engine; the Metal engine does not read it yet.</p>
+<p>It is not Amazon’s release, and its output is not the release’s. The tables below say how far it moves. It runs with the CUDA engine and, since 5 December, with the Metal engine on the MacBook Pro.</p>
 <div aria-label="The 2-bit variant on two RTX PRO 6000" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
 <caption>Generation tokens per second · 4 December 2026 · two RTX PRO 6000 Blackwell Max-Q, both cards on every token, the drafter, 24 GiB of host memory for experts, every file on the RAID 0 · the same chat as above · cold start / the same request repeated</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Decode tok/s</th></tr></thead>
@@ -92,6 +92,16 @@
 <tr><th scope="row">Every routed expert in 2 bits (for comparison)</th><td>343 GiB</td><td>15.2 / 17.5</td></tr>
 </tbody></table></div>
 <p class="table-note">This session had no fourth drive, so the 4-bit row is a little below the 6.1 / 7.0 above. A card’s memory holds 1.8 times as many 2-bit experts, and they are read in 55 % of the time.</p>
+<p><strong>On the MacBook Pro M5 Max</strong>, the same chat with 60 GiB of experts in memory, the variant is the fastest way to run Ergo on the laptop: <strong>3.14 tok/s from a cold start and 3.27 repeated</strong> on the three drives, against 2.40 / 2.51 for the release measured in the same session. The Metal engine’s 2-bit products give exactly the results of the documented CPU order, and its replies stay as close to the CUDA engine’s as the release’s do.</p>
+<div aria-label="The 2-bit variant on a MacBook Pro M5 Max" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Generation tokens per second · 4 December 2026 · MacBook Pro M5 Max, 128 GB, Apple Metal · 60 GiB of experts in memory · the same chat · cold start / repeated</caption>
+<thead><tr><th scope="col">Drives</th><th scope="col">The release, 4-bit</th><th scope="col">2-bit, 20 % as released (published)</th><th scope="col">Every expert in 2 bits</th></tr></thead>
+<tbody>
+<tr><th scope="row">The internal SSD</th><td>1.43 / 1.52</td><td>2.13 / 2.27</td><td>3.10 / 3.32</td></tr>
+<tr><th scope="row">+ one Thunderbolt NVMe drive</th><td>1.99 / 2.09</td><td>2.85 / 3.00</td><td>3.91 / 4.14</td></tr>
+<tr><th scope="row">+ two Thunderbolt NVMe drives</th><td>2.40 / 2.51</td><td><strong>3.14 / 3.27</strong></td><td>4.05 / 4.24</td></tr>
+</tbody></table></div>
+<p class="table-note">The laptop holds 60 GiB of experts against 147 GiB on two cards, so a generated token still reads 4.3 GiB of the variant there, which is why it gains less than on the cards. During these runs the second drive was also serving an upload and the third held only half of the 2-bit files, so the two- and three-drive figures are, if anything, low.</p>
 <p><strong>What it costs.</strong> Against the release on held-out text, plain-prose perplexity rises 5.7 %, and the most likely next token is the release’s at 89.4 % of the positions the model writes. On the ds4 project’s test against answers from Amazon’s hosted Ergo (112 prompts, 2,591 answer tokens), the variant picks the hosted model’s first-choice token 96.7 % of the time:</p>
 <div aria-label="Agreement with the hosted Ergo model" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
 <caption>The ds4 project’s hosted-continuation test for Ergo · its prompts and its definitions · answer perplexity of the hosted model itself: 1.040</caption>
