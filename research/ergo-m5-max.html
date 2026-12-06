@@ -25,7 +25,7 @@
 <meta content="Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second" name="twitter:title"/>
 <meta content="Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run." name="twitter:description"/>
 <meta content="https://argonautlabs.ai/assets/og-ergo.png?v=20261203" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second", "description": "Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Argonaut Labs", "url": "https://argonautlabs.ai/"}, "publisher": {"@type": "Organization", "name": "Argonaut Labs"}, "mainEntityOfPage": "https://argonautlabs.ai/research/ergo-m5-max.html", "image": "https://argonautlabs.ai/assets/ergo-macbook-tb5.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Amazon Ergo on a MacBook Pro: 1.1T parameters at 2.4 tokens per second", "description": "Amazon Ergo, 1.1 trillion parameters and 583 GiB in its 4-bit build, on a MacBook Pro M5 Max with 128 GB: a chat reply at 2.4 tok/s with the experts read from three NVMe drives, 1.40 from the internal drive alone, the same output in every run.", "datePublished": "2026-12-03", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Argonaut Labs", "url": "https://argonautlabs.ai/"}, "publisher": {"@type": "Organization", "name": "Argonaut Labs"}, "mainEntityOfPage": "https://argonautlabs.ai/research/ergo-m5-max.html", "image": "https://argonautlabs.ai/assets/ergo-macbook-tb5.webp"}</script>
 <meta content="#f5f4ef" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#191c1b" media="(prefers-color-scheme: dark)" name="theme-color"/><link rel="stylesheet" href="/assets/analytics.css?v=20261109">
 </head>
 <body>
@@ -63,7 +63,19 @@
 <tr><th scope="row">One token whose experts are already in memory</th><td>—</td><td>5.4</td></tr>
 </tbody></table></div>
 <p class="table-note">The prompt is 65 tokens and the reply 47, the same chat in every run. The first three rows keep 56 GiB of experts in memory, which is the default on this machine. 60 GiB was the most the machine could lock; with 48 GiB the same three drives gave 2.20. The last row is not a run of the chat: it is a single token, 0.19 seconds, <a href="#time">once nothing has to be read</a>. Every run gave the same output and the same hash of the computed streams.</p>
-<nav aria-label="Page contents" class="k31-contents"><a href="#cuda">Two GPUs</a><a href="#two-bit">2-bit variant</a><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+<nav aria-label="Page contents" class="k31-contents"><a href="#fastest">Fastest setting</a><a href="#cuda">Two GPUs</a><a href="#two-bit">2-bit variant</a><a href="#memory">Why it fits</a><a href="#faster">What makes it faster</a><a href="#time">A token’s time</a><a href="#left-out">Tried and left out</a><a href="#limits">Not built yet</a><a href="#reproduce">Run it</a><a href="#writers">For writers</a></nav>
+
+<section id="fastest"><h2>Fastest setting: 14.9 tok/s from a cold start, 18.7 repeated, on two RTX PRO 6000 (6 December).</h2>
+<p>The 2-bit variant with an optional 8-bit spine (attention, shared experts and output head in 8 bits, made locally from the released files), Amazon’s drafter, 52 GiB of host memory for experts and a second NVMe drive reading beside the RAID.</p>
+<div aria-label="Ergo, the fastest setting" class="table-scroll" role="region" tabindex="0"><table class="kb-comparison">
+<caption>Tokens per second · 6 December 2026 · RTX PRO 6000 Blackwell Max-Q · 2-bit variant + 8-bit spine · the chat is a 65-token prompt and a 47-token reply, cold start / the same request repeated</caption>
+<thead><tr><th scope="col">Cards</th><th scope="col">Prefill: 65-token prompt</th><th scope="col">Prefill: 2,947-token prompt</th><th scope="col">Decode: chat</th><th scope="col">Decode: 2,000-token reply</th></tr></thead>
+<tbody>
+<tr><th scope="row">Two</th><td>10.4</td><td>74.5</td><td><strong>14.9 / 18.7</strong></td><td><strong>16.1</strong></td></tr>
+<tr><th scope="row">One</th><td>10.3</td><td>51.0</td><td>7.4 / 7.5</td><td>—</td></tr>
+</tbody></table></div>
+<p class="table-note">The 8-bit spine is an option and changes the replies about as much as reordering the arithmetic does (KL against Amazon’s release 0.190 instead of 0.187). Command line: <a href="https://github.com/argonautlabsai/argodrive-ds4-kimi-k3.1/blob/main/tools/ergo/README.md#the-fastest-setting">Ergo README, “The fastest setting”</a>.</p>
+</section>
 
 <section id="cuda"><h2>On two RTX PRO 6000: 7.0 tok/s (evening update).</h2>
 <p>The same engine, ported to CUDA, runs Ergo on a workstation with two RTX PRO 6000 Blackwell Max-Q cards (96 GB each), with the model on a RAID 0 of three PCIe 5 NVMe drives. The cards hold the 39 GiB every token needs and about 147 GiB of experts between them; the rest are read from the drives as the router picks them, as on the Mac. In the fastest mode both cards work on every token: each computes its half of the rows of every dense product and holds only those rows, and each expert lives on one of the two cards.</p>
